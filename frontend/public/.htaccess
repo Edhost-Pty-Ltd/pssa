@@ -3,7 +3,7 @@
   RewriteBase /
   
 # Send API calls to the backend on EC2
-  RewriteRule ^api/(.*)$ https://13-49-248-182.sslip.io/api/$1 [P,L]
+  RewriteRule ^api/(.*)$ https://13-49-248-182:5000/api/$1 [P,L]
 
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
