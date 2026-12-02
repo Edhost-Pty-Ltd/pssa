@@ -12,7 +12,7 @@ export function FinalCta() {
 
   return (
     <section ref={ref} className="relative isolate overflow-hidden bg-gradient-to-b from-navy to-navy-2 py-32 text-white sm:py-44">
-      <motion.img src={IMG.handover} alt="" style={{ scale }} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-55" loading="lazy" />
+      <motion.img src={IMG.handover} alt="" style={{ scale }} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-55 will-change-transform" loading="lazy" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/80 to-navy/20" />
       <GrainOverlay />
       <div className="relative z-10 mx-auto max-w-7xl px-6">
@@ -41,7 +41,7 @@ export function FinalCta() {
                 </span>
               </Link>
             </Magnetic>
-            <Link to="/register" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-4 font-semibold text-white backdrop-blur-sm transition hover:bg-white/10">
+            <Link to="/register" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-4 font-semibold text-white transition hover:bg-white/10">
               <Icon name="search" size={17} /> Check a shopper
             </Link>
             <Link to="/policies/verification" className="link-underline text-sm font-semibold text-white/75 hover:text-white">

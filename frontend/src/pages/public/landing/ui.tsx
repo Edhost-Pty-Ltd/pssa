@@ -89,5 +89,5 @@ export function Magnetic({ children, className = "", strength = 0.3 }: { childre
 }
 
 export function GrainOverlay() {
-  return <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 z-[1] opacity-[0.06] mix-blend-overlay" />;
+  return <div aria-hidden="true" className="grain pointer-events-none absolute inset-0 z-[1] opacity-[0.035]" />;
 }

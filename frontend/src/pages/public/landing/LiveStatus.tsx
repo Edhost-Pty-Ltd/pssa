@@ -12,7 +12,7 @@ export function LiveStatus() {
     <section className="relative overflow-hidden bg-gradient-to-b from-navy via-navy-2 to-navy py-24 text-white sm:py-32">
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[10%] top-1/2 size-[560px] -translate-y-1/2 rounded-full blur-[120px]"
+        className="pointer-events-none absolute right-[10%] top-1/2 size-[560px] -translate-y-1/2 rounded-full [mask-image:radial-gradient(closest-side,black,transparent)]"
         animate={{ backgroundColor: s.glow }}
         transition={{ duration: 0.8 }}
       />
@@ -52,7 +52,7 @@ export function LiveStatus() {
         <div className="relative mx-auto w-full max-w-md">
           <div className="absolute inset-0 -rotate-6 rounded-[36px] border border-white/10 bg-white/[0.03]" aria-hidden="true" />
           <div className="absolute inset-0 rotate-3 rounded-[36px] border border-white/10 bg-white/[0.03]" aria-hidden="true" />
-          <div className="relative rounded-[36px] border border-white/15 bg-navy/70 p-8 backdrop-blur-xl">
+          <div className="relative rounded-[36px] border border-white/15 bg-navy/90 p-8">
             <div className="flex items-center justify-between">
               <p className="font-mono text-xs tracking-wider text-white/50">PSSA.site/verify/PSSA-2026-XXXXXX</p>
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Specimen</span>

@@ -11,7 +11,7 @@ export function ProfileAnatomy() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-navy via-navy-2 to-navy py-24 text-white sm:py-32">
       <GrainOverlay />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-20 size-[600px] rounded-full bg-green/10 blur-[140px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-20 size-[600px] rounded-full bg-green/10 [mask-image:radial-gradient(closest-side,black,transparent)]" />
       <div className="relative z-10 mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2 lg:items-center">
         <div className="order-2 lg:order-1">
           <SpecimenCard active={active} onSelect={setActive} />
