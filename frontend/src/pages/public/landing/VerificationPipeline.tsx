@@ -35,7 +35,7 @@ export function VerificationPipeline() {
               <img src={IMG.officer} alt="A PSASA verification officer carefully reviewing an applicant's documents at her desk" className="h-full w-full object-cover" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-noir/85 via-noir/10 to-transparent" />
 
-              <div className="absolute inset-x-4 bottom-4 rounded-3xl border border-white/20 bg-noir/60 p-5 text-white backdrop-blur-xl sm:inset-x-6 sm:bottom-6">
+              <div className="absolute inset-x-4 bottom-4 rounded-3xl border border-white/20 bg-noir/85 p-5 text-white sm:inset-x-6 sm:bottom-6">
                 <div className="flex items-center justify-between">
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Application review</p>
                   <p className="font-display text-sm text-white/70">

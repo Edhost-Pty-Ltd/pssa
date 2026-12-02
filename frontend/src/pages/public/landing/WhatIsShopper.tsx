@@ -104,10 +104,10 @@ function ShopperTypes() {
             <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-navy/5" />
             <div className="relative flex h-full flex-col justify-between p-7 text-white">
               <div className="flex items-center justify-between">
-                <span className="rounded-full border border-white/25 bg-navy/40 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-green backdrop-blur-md">
+                <span className="rounded-full border border-white/25 bg-navy/75 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-green">
                   {t.tag}
                 </span>
-                <span className="flex size-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md">
+                <span className="flex size-10 items-center justify-center rounded-full bg-navy/60 text-white">
                   <Icon name={t.icon} size={18} />
                 </span>
               </div>

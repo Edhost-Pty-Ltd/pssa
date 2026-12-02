@@ -31,7 +31,7 @@ export function TrustGap() {
       <GrainOverlay />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/3 size-[700px] -translate-x-1/2 rounded-full blur-[140px]"
+        className="pointer-events-none absolute left-1/2 top-1/3 size-[700px] -translate-x-1/2 rounded-full [mask-image:radial-gradient(closest-side,black,transparent)]"
         animate={{ backgroundColor: withPssa ? "rgba(24,162,105,0.16)" : "rgba(190,60,50,0.14)" }}
         transition={{ duration: 0.8 }}
       />
@@ -48,7 +48,7 @@ export function TrustGap() {
             </p>
           </div>
 
-          <div role="radiogroup" aria-label="Compare" className="relative flex rounded-full border border-white/15 bg-white/5 p-1.5 backdrop-blur-md">
+          <div role="radiogroup" aria-label="Compare" className="relative flex rounded-full border border-white/15 bg-white/10 p-1.5">
             {(["without", "with"] as const).map((m) => (
               <button
                 key={m}
@@ -140,7 +140,7 @@ export function TrustGap() {
                     show: { opacity: 1, y: 0, rotateX: 0, transition: { duration: 0.6, ease: EASE } },
                     exit: { opacity: 0, y: -12, transition: { duration: 0.25 } },
                   }}
-                  className={`rounded-3xl border p-6 backdrop-blur-md ${withPssa ? "border-green/30 bg-green/[0.08]" : "border-white/10 bg-white/[0.04]"}`}
+                  className={`rounded-3xl border p-6 ${withPssa ? "border-green/30 bg-green/[0.08]" : "border-white/10 bg-white/[0.04]"}`}
                 >
                   <span
                     className={`flex size-10 items-center justify-center rounded-full ${withPssa ? "bg-green text-white" : "bg-[#be3c32]/20 text-[#ff8f84]"}`}
