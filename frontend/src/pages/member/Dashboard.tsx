@@ -55,7 +55,7 @@ const STEP_META: Record<StepKey, { icon: IconName; cover: string; subtitle: stri
   review: {
     icon: "eye",
     cover: "/images/landing/verification-officer.jpg",
-    subtitle: "Accept the membership agreement and submit your file for PSASA officer review.",
+    subtitle: "Accept the membership agreement and submit your file for PSSA officer review.",
   },
   certified: {
     icon: "badge",
@@ -106,7 +106,7 @@ export default function Dashboard() {
     return (
       <div className="mx-auto max-w-4xl rounded-[32px] border border-white/15 bg-white/[0.06] p-10 text-center backdrop-blur-2xl">
         <div className="mx-auto size-10 animate-spin rounded-full border-2 border-white/20 border-t-green" />
-        <p className="mt-4 text-sm text-white/75">Preparing your PSASA application album…</p>
+        <p className="mt-4 text-sm text-white/75">Preparing your PSSA application album…</p>
       </div>
     );
   }
@@ -346,10 +346,10 @@ function AlbumApplication({
 
           <p className="relative z-10 mt-3 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
             {isRejected
-              ? "Your application was reviewed by a PSASA officer and was not approved at this time. Review the feedback below and apply again whenever you're ready."
+              ? "Your application was reviewed by a PSSA officer and was not approved at this time. Review the feedback below and apply again whenever you're ready."
               : justSubmitted
-                ? "Your entire application, verification documents, and practical assessment have been submitted for review. You can now wait for your PSASA certificate — we will update your account as soon as an officer completes your review."
-                : "Your application, verification documents, and practical assessment are currently being reviewed by a PSASA verification officer. Your certificate will unlock here automatically once approved."}
+                ? "Your entire application, verification documents, and practical assessment have been submitted for review. You can now wait for your PSSA certificate — we will update your account as soon as an officer completes your review."
+                : "Your application, verification documents, and practical assessment are currently being reviewed by a PSSA verification officer. Your certificate will unlock here automatically once approved."}
           </p>
 
           {/* 3-State Review Outcome Bar */}
@@ -418,7 +418,7 @@ function AlbumApplication({
                 {isRejected ? "Outcome" : "Next milestone"}
               </p>
               <p className={`mt-1 text-sm font-semibold ${isRejected ? "text-red-300" : "text-green"}`}>
-                {isRejected ? "Action available" : "PSASA Certificate"}
+                {isRejected ? "Action available" : "PSSA Certificate"}
               </p>
             </div>
           </div>
@@ -481,7 +481,7 @@ function AlbumApplication({
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-2.5 backdrop-blur-xl">
           <span className="text-xs font-medium text-white/80">
             {isApproved
-              ? "Your PSASA Personal Shopper Account is active."
+              ? "Your PSSA Personal Shopper Account is active."
               : isRejected
                 ? "Application not approved — review feedback or apply again."
                 : "Your application review is in progress."}
@@ -498,7 +498,7 @@ function AlbumApplication({
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.26em] text-green">
-            PSASA Shopper Application · {application.number}
+            PSSA Shopper Application · {application.number}
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold text-white sm:text-5xl">
             {firstName ? `${greeting()}, ${firstName}.` : "Become a Verified Shopper."}
@@ -1247,7 +1247,7 @@ function SessionAgreementSubmit({ app, onSubmitted }: { app: ApplicationOverview
           className="mt-1 size-4 accent-green"
         />
         <span className="text-sm leading-relaxed text-white/85">
-          I agree to the PSASA Code of Conduct, Verification Standard, and Complaints &amp; Appeals rules.
+          I agree to the PSSA Code of Conduct, Verification Standard, and Complaints &amp; Appeals rules.
         </span>
       </label>
 
@@ -1285,10 +1285,10 @@ function SessionCertified({ app, profile }: { app: ApplicationOverview; profile:
     <div className="space-y-5">
       <div className="rounded-2xl border border-green/40 bg-green/15 p-6">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-green">
-          {approved ? "Active PSASA Verification" : "Pending Final Officer Activation"}
+          {approved ? "Active PSSA Verification" : "Pending Final Officer Activation"}
         </p>
         <h3 className="mt-2 font-display text-2xl font-semibold text-white">
-          {[mp?.firstName, mp?.lastName].filter(Boolean).join(" ") || "PSASA Member"}
+          {[mp?.firstName, mp?.lastName].filter(Boolean).join(" ") || "PSSA Member"}
         </h3>
         <p className="mt-1 text-sm text-white/75">{mp?.tradingName || "Verified Personal Shopper"}</p>
       </div>

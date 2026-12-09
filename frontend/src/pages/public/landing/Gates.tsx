@@ -16,7 +16,7 @@ export function Gates() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
-            <Eyebrow>For personal shoppers and traders</Eyebrow>
+            <Eyebrow>For personal shoppers and runners</Eyebrow>
             <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-white">
               <SplitWords text="Four gates." /> <span className="italic text-green"><SplitWords text="Every applicant." delay={0.15} /></span>
             </h2>

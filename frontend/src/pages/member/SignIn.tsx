@@ -336,7 +336,7 @@ export default function SignIn() {
             <div className="relative z-10">
               <span className="inline-flex items-center gap-2 rounded-full border border-green/40 bg-green/15 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-green">
                 <span className="size-1.5 rounded-full bg-green" />
-                PSASA Member Portal
+                PSSA Member Portal
               </span>
               <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-white">
                 South Africa’s accredited personal shopper standard.
@@ -516,7 +516,7 @@ export default function SignIn() {
                 >
                   <h2 className="font-display text-3xl font-semibold tracking-tight text-navy">Start your application</h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-navy/68">
-                    Create your applicant login with a password to begin the PSASA verification process.
+                    Create your applicant login with a password to begin the PSSA verification process.
                   </p>
 
                   {error && (

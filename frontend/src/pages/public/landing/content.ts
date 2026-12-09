@@ -24,7 +24,7 @@ export const SAMPLE_PROFILES = [
   {
     image: IMG.nomsa,
     name: "Sample profile",
-    role: "Sourcing trader",
+    role: "Runner",
     scope: "Imported homeware and décor",
     checks: ["Identity", "Business registration", "Receiving account", "Online store and WhatsApp"],
   },
@@ -67,7 +67,7 @@ export const SHOPPER_TYPES: { icon: IconName; title: string; text: string; image
     icon: "home",
     tag: "You, the customer",
     title: "Gets it without the legwork",
-    text: "No queues, no hunting, no customs headaches. You often pay before you see the goods, which is exactly why it matters who you're paying.",
+    text: "Skip the trips and the customs paperwork while your shopper does the legwork. You often pay before you see the goods, which is exactly why it matters who you're paying.",
     image: IMG.customer,
   },
 ];
@@ -173,7 +173,7 @@ export const CUSTOMER_STEPS: { icon: IconName; title: string; text: string; scre
   {
     icon: "file",
     title: "Get it in writing",
-    text: "Agree a written order before you pay: your trader, the exact goods, all charges, delivery, cancellation and refund terms.",
+    text: "Agree a written order before you pay: your shopper, the exact goods, all charges, delivery, cancellation and refund terms.",
     screen: [
       { label: "Goods", value: "Exact item, size, colour", tone: "ok" },
       { label: "Charges", value: "Price, fees, shipping, duties", tone: "ok" },
@@ -236,7 +236,7 @@ export const AUDIENCES: { tag: string; title: string; text: string; image: strin
     cta: { label: "Apply to join", to: "/member" },
   },
   {
-    tag: "For sourcing traders",
+    tag: "For runners",
     title: "Prove you're the real deal.",
     text: "Show customers the account they pay into is yours, the channels are yours, and that you've passed a conduct assessment on sourcing and authenticity.",
     image: IMG.market,
@@ -260,7 +260,7 @@ export const WHY_JOIN: { icon: IconName; text: string }[] = [
 
 export const BUY_SAFELY: { icon: IconName; text: string }[] = [
   { icon: "search", text: "Check the member register before you pay. Screenshots and old certificates don't prove current approval." },
-  { icon: "file", text: "Get a written order: your trader, the exact goods, all charges, delivery, cancellation and refund terms." },
+  { icon: "file", text: "Get a written order: your shopper, the exact goods, all charges, delivery, cancellation and refund terms." },
   { icon: "user", text: "Confirm whether the shopper sells the goods or buys them for you as your purchasing agent." },
   { icon: "flag", text: "Report misconduct, impersonation or badge misuse. Raising a concern is free." },
 ];
@@ -286,19 +286,19 @@ export const POLICIES = [
 
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: "What exactly does PSASA do?",
-    a: "PSASA is a voluntary membership association for personal shoppers and sourcing traders. We verify who members are, how they trade, the receiving accounts they use and the channels they control. Members pass a conduct assessment, and customers can check their live status at any time.",
+    q: "What exactly does PSSA do?",
+    a: "PSSA is a voluntary membership association for personal shoppers and runners. We verify who members are, how they trade, the receiving accounts they use and the channels they control. Members pass a conduct assessment, and customers can check their live status at any time.",
   },
   {
-    q: "Is PSASA the seller? Do you guarantee my order?",
-    a: "No. You buy directly from the member. Membership does not make PSASA the seller or guarantee a transaction, and we can't guarantee repayment or replace the police, courts or consumer bodies. What we do is make sure the person you're paying has been checked, and give you a fair process if something goes wrong.",
+    q: "Is PSSA the seller? Do you guarantee my order?",
+    a: "No. You buy directly from the member. Membership does not make PSSA the seller or guarantee a transaction, and we can't guarantee repayment or replace the police, courts or consumer bodies. What we do is make sure the person you're paying has been checked, and give you a fair process if something goes wrong.",
   },
   {
     q: "How do I check if a shopper is a member?",
     a: "Search their name or business name in the member register on this page, or follow the badge on their profile to their live page on PSSA.site. If they aren't listed, they are not currently an active member.",
   },
   {
-    q: "Someone sent me a screenshot of their PSASA certificate. Is that enough?",
+    q: "Someone sent me a screenshot of their PSSA certificate. Is that enough?",
     a: "No. Screenshots and old certificates don't prove current approval. Always check the live register. If someone claims to be a member and isn't listed, please report it.",
   },
   {
