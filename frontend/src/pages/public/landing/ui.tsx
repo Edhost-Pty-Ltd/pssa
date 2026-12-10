@@ -1,12 +1,12 @@
 import { useRef, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { EASE, fadeUp } from "./motion";
+import { fadeUp } from "./motion";
 
 export function Eyebrow({ children, tone = "green" }: { children: ReactNode; tone?: "green" | "navy" }) {
   const color = tone === "green" ? "text-green" : "text-navy/60";
   const line = tone === "green" ? "bg-green" : "bg-navy/40";
   return (
-    <p className={`flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] ${color}`}>
+    <p className={`eyebrow flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.2em] sm:text-sm ${color}`}>
       <span className={`h-px w-8 ${line}`} aria-hidden="true" />
       {children}
     </p>
@@ -39,26 +39,10 @@ export function Reveal({
   );
 }
 
-export function SplitWords({ text, className = "", delay = 0 }: { text: string; className?: string; delay?: number }) {
-  const words = text.split(" ");
-  return (
-    <span className={className} aria-label={text}>
-      {words.map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden="true">
-          <motion.span
-            className="inline-block"
-            initial={{ y: "110%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.06 }}
-          >
-            {word}
-            {i < words.length - 1 ? "\u00a0" : ""}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  );
+// Headings render as plain text. The old word-by-word slide-in never fired
+// (the clipped words were never "in view"), which left every heading invisible.
+export function SplitWords({ text, className = "" }: { text: string; className?: string; delay?: number }) {
+  return <span className={className}>{text}</span>;
 }
 
 export function Magnetic({ children, className = "", strength = 0.3 }: { children: ReactNode; className?: string; strength?: number }) {

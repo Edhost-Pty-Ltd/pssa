@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useScroll, useSpring } from "motion/react";
 import { Icon } from "../../../components/Icon";
 import { STAGES } from "./content";
-import { Eyebrow, Reveal, SplitWords } from "./ui";
+import { Reveal, SplitWords } from "./ui";
 
 export function Complaints() {
   const ref = useRef<HTMLOListElement>(null);
@@ -11,16 +11,13 @@ export function Complaints() {
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 24 });
 
   return (
-    <section id="complaints" className="relative overflow-hidden bg-gradient-to-b from-white via-soft to-white py-24 sm:py-32">
+    <section id="complaints" className="relative overflow-hidden bg-gradient-to-b from-white via-soft to-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div>
-            <Eyebrow tone="navy">Complaints and appeals</Eyebrow>
-            <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-navy">
-              <SplitWords text="If something goes wrong," /> <span className="italic text-green-dark"><SplitWords text="you're not alone." delay={0.2} /></span>
-            </h2>
-          </div>
-          <p className="text-lg leading-relaxed text-ink/70">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-navy">
+            <SplitWords text="If something goes wrong," /> <span className="italic text-green-dark"><SplitWords text="you're not alone." delay={0.2} /></span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
             Raising a concern is free. We review the evidence, give the member a chance to respond and give both sides
             reasons and an appeal route. PSSA can't guarantee repayment or replace the police, courts or consumer bodies.
             What we can do is hold members to the standard they signed up for.

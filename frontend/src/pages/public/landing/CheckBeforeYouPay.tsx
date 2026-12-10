@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/rea
 import { Icon } from "../../../components/Icon";
 import { CUSTOMER_STEPS, IMG } from "./content";
 import { EASE } from "./motion";
-import { Eyebrow, SplitWords } from "./ui";
+import { SplitWords } from "./ui";
 
 const DURATION = 6000;
 
@@ -31,16 +31,13 @@ export function CheckBeforeYouPay() {
   const step = CUSTOMER_STEPS[active];
 
   return (
-    <section ref={ref} id="buy-safely" className="relative overflow-hidden bg-gradient-to-b from-white via-soft/60 to-white py-24 sm:py-32">
+    <section ref={ref} id="buy-safely" className="relative overflow-hidden bg-gradient-to-b from-white via-soft/60 to-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div>
-            <Eyebrow tone="navy">For customers</Eyebrow>
-            <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-navy">
-              <SplitWords text="Four habits that" /> <span className="italic text-green-dark"><SplitWords text="protect your money." delay={0.2} /></span>
-            </h2>
-          </div>
-          <p className="text-lg leading-relaxed text-ink/70">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-navy">
+            <SplitWords text="Four habits that" /> <span className="italic text-green-dark"><SplitWords text="protect your money." delay={0.2} /></span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
             Verification does the heavy lifting. These four habits do the rest, whether you're ordering a matric dance
             dress, a baby's pram or a container of décor.
           </p>

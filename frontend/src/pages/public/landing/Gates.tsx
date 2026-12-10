@@ -4,28 +4,27 @@ import { AnimatePresence, motion } from "motion/react";
 import { Icon } from "../../../components/Icon";
 import { GATES, IMG, WHY_JOIN } from "./content";
 import { EASE } from "./motion";
-import { Eyebrow, GrainOverlay, Magnetic, SplitWords } from "./ui";
+import { GrainOverlay, Magnetic, SplitWords } from "./ui";
 
 export function Gates() {
   const [active, setActive] = useState(0);
   const gate = GATES[active];
 
   return (
-    <section id="membership" className="relative overflow-hidden bg-gradient-to-b from-navy via-navy-2 to-navy py-24 text-white sm:py-32">
+    <section id="gates" className="relative overflow-hidden bg-gradient-to-b from-navy via-navy-2 to-navy py-16 text-white sm:py-20">
       <GrainOverlay />
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <div>
-            <Eyebrow>For personal shoppers and runners</Eyebrow>
-            <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-white">
+        <div>
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-white">
               <SplitWords text="Four gates." /> <span className="italic text-green"><SplitWords text="Every applicant." delay={0.15} /></span>
             </h2>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/65">
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/65">
               No badge or public listing is created until every gate is passed. Paying a fee or passing the exam on its own
               never activates membership. That's what makes the badge worth earning.
             </p>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_JOIN.map((w) => (
               <li key={w.text} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-relaxed text-white/75">
                 <span className="text-green">

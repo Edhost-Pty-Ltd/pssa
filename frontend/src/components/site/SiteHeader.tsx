@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../Icon";
 import { Wordmark } from "./Wordmark";
@@ -10,22 +10,35 @@ const NAV = [
   { label: "Verify a member", href: "/register" },
   { label: "Buy safely", href: "/#buy-safely" },
   { label: "Standards", href: "/#standards" },
-  { label: "Raise a concern", href: "/concern" },
+  { label: "Raise a concern", href: "/#complaints" },
 ];
 
 export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
   const [open, setOpen] = useState(false);
+  // On the landing page the header starts see-through over the hero photo, stays
+  // fixed to the top while you scroll, and turns solid navy once you scroll down.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!transparent) return;
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [transparent]);
+  const solid = !transparent || scrolled || open;
 
   return (
     <header
       className={
         transparent
-          ? "absolute inset-x-0 top-0 z-40 bg-transparent text-white"
+          ? `fixed inset-x-0 top-0 z-40 text-white transition-colors duration-300 ${
+              solid ? "border-b border-white/10 bg-navy/90 shadow-[0_8px_30px_rgb(11_32_55/0.22)] backdrop-blur-md" : "bg-transparent"
+            }`
           : "sticky top-0 z-40 border-b border-white/15 bg-navy/75 text-white backdrop-blur-md shadow-[0_8px_30px_rgb(11_32_55/0.22)]"
       }
     >
       {/* Utility bar */}
-      <div className={transparent ? "hidden border-b border-white/15 md:block" : "hidden border-b border-white/10 md:block"}>
+      <div className={transparent ? `hidden border-b border-white/15 ${scrolled ? "" : "md:block"}` : "hidden border-b border-white/10 md:block"}>
         <div className="mx-auto flex max-w-7xl items-center justify-end gap-3 px-6 py-2 text-[13px]">
           <Link to="/member/sign-in" className="rounded-md border border-white/30 px-3 py-1.5 font-semibold hover:bg-white/10">
             Member login

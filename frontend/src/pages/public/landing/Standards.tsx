@@ -2,21 +2,18 @@ import { Link } from "react-router-dom";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import { Icon } from "../../../components/Icon";
 import { POLICIES } from "./content";
-import { Eyebrow, GrainOverlay, Reveal, SplitWords } from "./ui";
+import { GrainOverlay, Reveal, SplitWords } from "./ui";
 
 export function Standards() {
   return (
-    <section id="standards" className="relative overflow-hidden bg-gradient-to-b from-navy via-navy-2 to-navy py-24 text-white sm:py-32">
+    <section id="standards" className="relative overflow-hidden bg-gradient-to-b from-navy via-navy-2 to-navy py-16 text-white sm:py-20">
       <GrainOverlay />
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div>
-            <Eyebrow>Standards and policies</Eyebrow>
-            <h2 className="mt-6 font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-white">
-              <SplitWords text="Published rules." /> <span className="italic text-green"><SplitWords text="Applied to everyone." delay={0.15} /></span>
-            </h2>
-          </div>
-          <p className="text-lg leading-relaxed text-white/65">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-white">
+            <SplitWords text="Published rules." /> <span className="italic text-green"><SplitWords text="Applied to everyone." delay={0.15} /></span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/65">
             Nothing about how we verify, decide or discipline is secret. Read the same standards our members sign up to.
           </p>
         </div>

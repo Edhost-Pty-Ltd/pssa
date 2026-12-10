@@ -6,7 +6,7 @@ const COLUMNS = [
     title: "Association",
     links: [
       { label: "About PSSA", href: "/#about" },
-      { label: "How membership works", href: "/#membership" },
+      { label: "How membership works", href: "/#gates" },
       { label: "Apply to join", href: "/member" },
       { label: "Member login", href: "/member/sign-in" },
     ],

@@ -48,19 +48,45 @@ export const TRUST_TICKER = [
   "Free concern reviews",
 ];
 
+// ─── "What is PSSA?" (first section after the hero) ───────────────────────────
+// Written so that adults and children can both understand it. Short sentences,
+// no jargon. Edit the words here; WhatIsShopper.tsx shows them on the page.
+export const WHAT_IS_PSSA = {
+  title: "What is PSSA?",
+  intro: "PSSA fully known as Personal Shoppers & Sourcing Association is an association, a bit like a club, for personal shoppers and runners. We don't sell anything  we verify. ",
+  points: [
+    {
+      title: "Personal shoppers and runners are people you pay to get things for you.",
+      text: "A personal shopper buys things for you, like clothes or a gift. A runner finds stock for you at markets or from suppliers and delivers it.",
+    },
+    {
+      title: "Before they can join PSSA, we check them.",
+      text: "We check who they are, where they live, that the bank account you pay into is really theirs, and that they know the rules for treating customers fairly.",
+    },
+    {
+      title: "You can look them up.",
+      text: "Every member has a page on pssa.site that shows if they are a member right now.",
+    },
+    {
+      title: "If something goes wrong, tell us.",
+      text: "If a member doesn't deliver, you can report them. We look into it, and other customers will see a warning on that member's page.",
+    },
+  ],
+};
+
 export const SHOPPER_TYPES: { icon: IconName; title: string; text: string; image: string; tag: string }[] = [
   {
     icon: "user",
     tag: "Personal shopper",
-    title: "Buys on your behalf",
+    title: "They buy on your behalf",
     text: "You describe what you want. They find it in store or online, buy it, and get it to your door. Some act as your purchasing agent, others sell to you directly.",
     image: IMG.boutique,
   },
   {
     icon: "people",
-    tag: "Sourcing trader",
+    tag: "Runner",
     title: "Finds what's hard to find",
-    text: "Sourcing traders track down stock from markets, wholesalers and overseas suppliers, then sell or import it for customers across South Africa.",
+    text: "A runner sources stock for you. They visit markets, wholesalers and suppliers, locally and overseas, then deliver or ship the goods to customers across South Africa.",
     image: IMG.market,
   },
   {
@@ -240,7 +266,7 @@ export const AUDIENCES: { tag: string; title: string; text: string; image: strin
     title: "Prove you're the real deal.",
     text: "Show customers the account they pay into is yours, the channels are yours, and that you've passed a conduct assessment on sourcing and authenticity.",
     image: IMG.market,
-    cta: { label: "See the four gates", to: "/#membership" },
+    cta: { label: "See the four gates", to: "/#gates" },
   },
   {
     tag: "For customers",
