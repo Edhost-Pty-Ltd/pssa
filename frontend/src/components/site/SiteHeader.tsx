@@ -34,7 +34,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
           ? `fixed inset-x-0 top-0 z-40 text-white transition-colors duration-300 ${
               solid ? "border-b border-white/10 bg-navy/90 shadow-[0_8px_30px_rgb(11_32_55/0.22)] backdrop-blur-md" : "bg-transparent"
             }`
-          : "sticky top-0 z-40 border-b border-white/15 bg-navy/75 text-white backdrop-blur-md shadow-[0_8px_30px_rgb(11_32_55/0.22)]"
+          : "sticky top-0 z-40 border-b border-white/10 bg-navy text-white shadow-[0_8px_30px_rgb(11_32_55/0.22)]"
       }
     >
       {/* Utility bar */}

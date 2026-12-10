@@ -25,18 +25,19 @@ export default function Landing() {
             Standards, Raise a concern) and alternate white / navy backgrounds. */}
         {/* About */}
         <WhatIsShopper />
-        <TrustGap />
-        <Faq />
         <VerificationPipeline />
         {/* Membership */}
         <Audiences />
         <Gates />
         {/* Buy safely */}
         <CheckBeforeYouPay />
+        <TrustGap />
         {/* Standards */}
         <Standards />
         {/* Raise a concern */}
         <Complaints />
+        {/* Questions, answered */}
+        <Faq />
         <FinalCta />
       </main>
       <SiteFooter />

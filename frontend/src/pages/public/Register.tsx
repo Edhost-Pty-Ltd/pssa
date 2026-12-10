@@ -148,8 +148,8 @@ function SearchForm({
           type="text"
           value={scope}
           onChange={(e) => setScope(e.target.value)}
-          placeholder="Filter by category / scope (e.g. Clothing, Homeware)"
-          aria-label="Filter by category or scope"
+          placeholder="Search by category (e.g. Clothing, Homeware)"
+          aria-label="Search by category"
           maxLength={80}
           className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/55 focus:border-green focus:bg-white/15 focus:outline-none"
         />
@@ -157,8 +157,8 @@ function SearchForm({
           type="text"
           value={city}
           onChange={(e) => setCity(e.target.value)}
-          placeholder="Filter by city (e.g. Johannesburg, Cape Town)"
-          aria-label="Filter by city"
+          placeholder="Search by city (e.g. Johannesburg, Cape Town)"
+          aria-label="Search by city"
           maxLength={80}
           className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/55 focus:border-green focus:bg-white/15 focus:outline-none"
         />
