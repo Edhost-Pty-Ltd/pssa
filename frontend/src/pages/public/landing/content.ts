@@ -53,7 +53,7 @@ export const TRUST_TICKER = [
 // no jargon. Edit the words here; WhatIsShopper.tsx shows them on the page.
 export const WHAT_IS_PSSA = {
   title: "What is PSSA?",
-  intro: "PSSA fully known as Personal Shoppers & Sourcing Association is an association, a bit like a club, for personal shoppers and runners. We don't sell anything  we verify. ",
+  intro: "PSSA fully known as Personal Shoppers & Sourcing Association is an association, a bit like a club, for personal shoppers and runners. We don't sell anything. We verify.",
   points: [
     {
       title: "Personal shoppers and runners are people you pay to get things for you.",
@@ -69,7 +69,7 @@ export const WHAT_IS_PSSA = {
     },
     {
       title: "If something goes wrong, tell us.",
-      text: "If a member doesn't deliver, you can report them. We look into it, and other customers will see a warning on that member's page.",
+      text: "If a member doesn't deliver, you can report them. We look into it, and hold them to our rules.",
     },
   ],
 };
