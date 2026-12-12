@@ -26,7 +26,13 @@ interface SessionPayload {
   tv: number;
 }
 
-const cookieOptions = { httpOnly: true, sameSite: "lax", secure: config.isProd, path: "/" } as const;
+/** Production uses SameSite=None so cross-origin frontends (e.g. cPanel → sslip.io API) can keep the session. */
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: config.isProd ? ("none" as const) : ("lax" as const),
+  secure: config.isProd,
+  path: "/",
+};
 
 export function issueSession(res: Response, user: Pick<User, "id" | "role" | "tokenVersion">) {
   const token = jwt.sign({ sub: user.id, role: user.role, tv: user.tokenVersion } satisfies SessionPayload, config.jwtSecret, {
