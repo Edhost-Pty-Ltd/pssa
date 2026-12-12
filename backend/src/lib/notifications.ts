@@ -62,8 +62,25 @@ export async function notifyApplicationDecision(input: {
         ? "Your application was not approved."
         : "A reviewer has asked for more information on your application.";
 
+  const chitchatAndroid = "https://play.google.com/store/apps/details?id=com.edhost.chitchat";
+  const chitchatIos = "https://apps.apple.com/za/app/chitchat-messanger/id6792782604";
+  const chitchatText =
+    input.decision === "approved" && input.activated
+      ? [
+          "",
+          "Next, download ChitChat Messanger to stay connected with PSSA members:",
+          `Android: ${chitchatAndroid}`,
+          `iPhone: ${chitchatIos}`,
+        ]
+      : [];
+  const chitchatHtml =
+    input.decision === "approved" && input.activated
+      ? `<p>Next, download <strong>ChitChat Messanger</strong> to stay connected with PSSA members:</p><ul><li><a href="${chitchatAndroid}">Android (Google Play)</a></li><li><a href="${chitchatIos}">iPhone (App Store)</a></li></ul>`
+      : "";
+
   const text = [
     lead,
+    ...chitchatText,
     "",
     `Application: ${number}`,
     `Reviewer note: ${input.reason}`,
@@ -77,7 +94,7 @@ export async function notifyApplicationDecision(input: {
       subject,
       text,
       html: wrapHtml(
-        `<p>${lead}</p><p><strong>Application:</strong> ${number}</p><p><strong>Reviewer note:</strong> ${escapeHtml(input.reason)}</p><p>Sign in to the member portal for next steps.</p>`,
+        `<p>${lead}</p>${chitchatHtml}<p><strong>Application:</strong> ${number}</p><p><strong>Reviewer note:</strong> ${escapeHtml(input.reason)}</p><p>Sign in to the member portal for next steps.</p>`,
       ),
     },
     { action: `mail.application.${input.decision}`, entityType: "application", entityId: input.applicationId },
