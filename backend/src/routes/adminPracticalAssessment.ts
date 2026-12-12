@@ -12,6 +12,7 @@ import {
 } from "../lib/practicalAssessment.js";
 import { applyPrivateFileHeaders, logPrivateFileAccess } from "../lib/privateFiles.js";
 import { prisma } from "../lib/prisma.js";
+import { publicApiUrl } from "../lib/publicApiUrl.js";
 import {
   assertFileSignature,
   assertVideoSignature,
@@ -26,7 +27,7 @@ adminPracticalAssessmentRouter.use(requireRole("ADMIN"));
 
 const ASSET_KINDS = ["tutorial_video", "assignment_brief", "assessor_guide"] as const;
 
-adminPracticalAssessmentRouter.get("/assets", async (_req, res) => {
+adminPracticalAssessmentRouter.get("/assets", async (req, res) => {
   await ensureDefaultPracticalAssets();
   const [assets, settings] = await Promise.all([
     prisma.practicalAssessmentAsset.findMany({
@@ -51,7 +52,7 @@ adminPracticalAssessmentRouter.get("/assets", async (_req, res) => {
       isDefault: asset.isDefault,
       createdAt: asset.createdAt,
       uploadedBy: asset.uploadedBy,
-      fileUrl: `/api/admin/practical-assessment/assets/${asset.id}/file`,
+      fileUrl: publicApiUrl(req, `/api/admin/practical-assessment/assets/${asset.id}/file`),
     })),
     practicalPassThreshold: settings.practicalPassThreshold,
   });
