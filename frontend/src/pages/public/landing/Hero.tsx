@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { Icon, type IconName } from "../../../components/Icon";
-import { IMG, SAMPLE_PROFILES, TRUST_TICKER } from "./content";
+import { Icon } from "../../../components/Icon";
+import { IMG, SAMPLE_PROFILES } from "./content";
 import { EASE } from "./motion";
 import { GrainOverlay, Magnetic } from "./ui";
-
-const RAIL: { icon: IconName; label: string; href: string }[] = [
-  { icon: "search", label: "Check a shopper", href: "/register" },
-  { icon: "badge", label: "Apply to join", href: "/member" },
-  { icon: "flag", label: "Raise a concern", href: "/concern" },
-];
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -47,7 +41,7 @@ export function Hero() {
       }}
     >
       <motion.div aria-hidden="true" className="absolute inset-0 -z-10" style={{ y: cityY, scale: cityScale }}>
-        <img src={IMG.heroCity} alt="" className="h-full w-full object-cover opacity-40" />
+        <img src={IMG.heroCity} alt="" fetchPriority="high" decoding="async" className="h-full w-full object-cover opacity-40" />
       </motion.div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/70 via-navy/40 to-navy" />
       <motion.div
@@ -57,34 +51,7 @@ export function Hero() {
       />
       <GrainOverlay />
 
-      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-[1440px] grid-cols-1 px-6 pb-28 pt-32 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:px-10 lg:pb-24 lg:pt-36">
-        <nav aria-label="Quick actions" className="absolute left-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col gap-5 lg:left-10 lg:flex">
-          {RAIL.map((item, i) => {
-            const inner = (
-              <motion.span
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.1 + i * 0.12, duration: 0.6, ease: EASE }}
-                className="group relative flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-green backdrop-blur-md transition hover:border-green hover:bg-green hover:text-white"
-              >
-                <Icon name={item.icon} size={18} />
-                <span className="pointer-events-none absolute left-14 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy opacity-0 shadow-lg transition group-hover:opacity-100">
-                  {item.label}
-                </span>
-              </motion.span>
-            );
-            return item.href.startsWith("#") ? (
-              <a key={item.label} href={item.href} aria-label={item.label}>
-                {inner}
-              </a>
-            ) : (
-              <Link key={item.label} to={item.href} aria-label={item.label}>
-                {inner}
-              </Link>
-            );
-          })}
-        </nav>
-
+      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-[1440px] grid-cols-1 px-6 pb-16 pt-32 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:px-10 lg:pb-16 lg:pt-36">
         <motion.div
           className="relative z-10 order-1 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:self-start"
           style={{ y: headlineY, opacity: fade }}
@@ -109,9 +76,11 @@ export function Hero() {
         >
           <motion.img
             src={IMG.heroShopper}
+            fetchPriority="high"
+            decoding="async"
             alt="A charismatic Black South African personal shopper in an elevated silk blouse and high-waisted tailored trousers, smiling warmly while holding luxury shopping bags and her phone"
-            initial={{ opacity: 0, scale: 1.06, filter: "blur(12px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.6, ease: EASE }}
             style={{ rotate: subjectRotate, x: subjectX }}
             className="hero-subject absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
@@ -119,7 +88,7 @@ export function Hero() {
         </motion.div>
 
         <motion.div
-          className="relative z-10 order-3 mt-8 max-w-md lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end lg:pl-16"
+          className="relative z-10 order-3 mt-8 max-w-md lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end"
           style={{ opacity: fade }}
         >
           <motion.p
@@ -165,21 +134,6 @@ export function Hero() {
 
         <div className="relative z-10 order-4 mt-12 lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:mt-0 lg:self-end">
           <ProfileCarousel />
-        </div>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 z-20 border-t border-white/10 bg-navy/70 backdrop-blur-md">
-        <div className="marquee flex overflow-hidden py-4" aria-label="What PSASA checks">
-          {[0, 1].map((dup) => (
-            <ul key={dup} className="marquee-track flex shrink-0 items-center gap-10 pr-10" aria-hidden={dup === 1}>
-              {TRUST_TICKER.map((item) => (
-                <li key={item} className="flex items-center gap-10 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.24em] text-white/70">
-                  {item}
-                  <span className="text-green" aria-hidden="true">✦</span>
-                </li>
-              ))}
-            </ul>
-          ))}
         </div>
       </div>
     </section>
@@ -229,7 +183,7 @@ function ProfileCarousel() {
     return () => window.clearInterval(t);
   }, [paused, reduce, total]);
 
-  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + total) % total);
+  
   const firstCard = useRef<HTMLLIElement>(null);
   const [step, setStep] = useState(288);
 
@@ -254,21 +208,7 @@ function ProfileCarousel() {
       aria-roledescription="carousel"
       aria-label="Sample verified profiles"
     >
-      <div className="flex flex-col gap-3">
-        {([-1, 1] as const).map((dir) => (
-          <button
-            key={dir}
-            type="button"
-            onClick={() => go(dir)}
-            aria-label={dir === -1 ? "Previous sample profile" : "Next sample profile"}
-            className="flex size-11 items-center justify-center rounded-full bg-white text-navy shadow-lg transition hover:scale-110 hover:bg-green hover:text-white"
-          >
-            <span className={dir === -1 ? "rotate-180" : ""}>
-              <Icon name="chevron" size={18} />
-            </span>
-          </button>
-        ))}
-      </div>
+  
 
       <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,black_78%,transparent)]">
         <motion.ul
@@ -290,7 +230,7 @@ function ProfileCarousel() {
                 <div className="relative h-36 overflow-hidden">
                   <img src={p.image} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy/90 to-transparent" />
-                  <span className="absolute left-3 top-3 rounded-full bg-navy/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/80 backdrop-blur">
+                  <span className="absolute left-3 top-3 rounded-full bg-navy/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white/80">
                     Illustrative sample
                   </span>
                   <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-green px-2.5 py-1 text-[11px] font-bold text-white">

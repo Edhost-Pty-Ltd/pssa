@@ -1,31 +1,36 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { MemberLayout } from "./components/member/MemberLayout";
 import { RequireApprovedMember, RequireMember } from "./components/member/RequireMember";
 import { AuthProvider } from "./context/AuthProvider";
-import ComingSoon from "./pages/ComingSoon";
-import ComponentsPreview from "./pages/dev/ComponentsPreview";
-import Assessment, { ExamPage } from "./pages/member/Assessment";
-import Renewal from "./pages/member/Renewal";
-import Certificate from "./pages/member/Certificate";
-import Dashboard from "./pages/member/Dashboard";
-import MemberComplaints from "./pages/member/MemberComplaints";
-import Profile from "./pages/member/Profile";
-import SignIn from "./pages/member/SignIn";
-import Tutorials from "./pages/member/Tutorials";
-import Verification from "./pages/member/Verification";
 import Landing from "./pages/public/Landing";
-import Policy from "./pages/public/Policy";
-import Register from "./pages/public/Register";
-import RaiseConcern from "./pages/public/RaiseConcern";
-import TrackComplaint from "./pages/public/TrackComplaint";
-import VerifyCertificate from "./pages/public/VerifyCertificate";
-import ScreensReference from "./screens-reference";
+
+// Only the landing page loads up front; every other page downloads when it is opened.
+const ComingSoon = lazy(() => import("./pages/ComingSoon"));
+const ComponentsPreview = lazy(() => import("./pages/dev/ComponentsPreview"));
+const Assessment = lazy(() => import("./pages/member/Assessment"));
+const ExamPage = lazy(() => import("./pages/member/Assessment").then((m) => ({ default: m.ExamPage })));
+const Renewal = lazy(() => import("./pages/member/Renewal"));
+const Certificate = lazy(() => import("./pages/member/Certificate"));
+const Dashboard = lazy(() => import("./pages/member/Dashboard"));
+const MemberComplaints = lazy(() => import("./pages/member/MemberComplaints"));
+const Profile = lazy(() => import("./pages/member/Profile"));
+const SignIn = lazy(() => import("./pages/member/SignIn"));
+const Tutorials = lazy(() => import("./pages/member/Tutorials"));
+const Verification = lazy(() => import("./pages/member/Verification"));
+const Policy = lazy(() => import("./pages/public/Policy"));
+const Register = lazy(() => import("./pages/public/Register"));
+const RaiseConcern = lazy(() => import("./pages/public/RaiseConcern"));
+const TrackComplaint = lazy(() => import("./pages/public/TrackComplaint"));
+const VerifyCertificate = lazy(() => import("./pages/public/VerifyCertificate"));
+const ScreensReference = lazy(() => import("./screens-reference"));
 
 // Routes
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/register" element={<Register />} />
@@ -57,6 +62,7 @@ export default function App() {
           {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentsPreview />} />}
           <Route path="*" element={<ComingSoon />} />
         </Routes>
+        </Suspense>
       </AuthProvider>
     </BrowserRouter>
   );

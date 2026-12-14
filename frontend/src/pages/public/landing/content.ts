@@ -1,16 +1,16 @@
 import type { IconName } from "../../../components/Icon";
 
 export const IMG = {
-  heroShopper: "/images/landing/hero-shopper.png",
-  heroCity: "/images/landing/hero-city.jpg",
-  boutique: "/images/landing/shopper-boutique.jpg",
-  officer: "/images/landing/verification-officer.jpg",
-  customer: "/images/landing/customer-phone.jpg",
-  handover: "/images/landing/delivery-handover.jpg",
-  market: "/images/landing/sourcing-market.jpg",
-  thandi: "/images/landing/spotlight-thandi.jpg",
-  nomsa: "/images/landing/spotlight-nomsa.jpg",
-  lerato: "/images/landing/spotlight-lerato.jpg",
+  heroShopper: "/images/landing/hero-shopper.webp",
+  heroCity: "/images/landing/hero-city.webp",
+  boutique: "/images/landing/shopper-boutique.webp",
+  officer: "/images/landing/verification-officer.webp",
+  customer: "/images/landing/customer-phone.webp",
+  handover: "/images/landing/delivery-handover.webp",
+  market: "/images/landing/sourcing-market.webp",
+  thandi: "/images/landing/spotlight-thandi.webp",
+  nomsa: "/images/landing/spotlight-nomsa.webp",
+  lerato: "/images/landing/spotlight-lerato.webp",
 };
 
 export const SAMPLE_PROFILES = [

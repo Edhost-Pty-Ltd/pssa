@@ -47,7 +47,7 @@ function AudienceCard({ tag, title, text, image, cta }: (typeof AUDIENCES)[numbe
 
   return (
     <div ref={ref} className="group relative h-[540px] overflow-hidden rounded-[32px] bg-navy">
-      <motion.img src={image} alt="" style={{ y }} className="absolute inset-0 h-[116%] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" />
+      <motion.img src={image} alt="" style={{ y }} className="absolute inset-0 h-[116%] w-full object-cover will-change-transform transition-[scale] duration-700 group-hover:scale-105" loading="lazy" />
       <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent transition duration-500 group-hover:via-navy/70" />
       <div className="relative flex h-full flex-col justify-end p-8 text-white">
         <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-green">{tag}</span>
