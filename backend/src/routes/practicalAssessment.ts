@@ -14,6 +14,7 @@ import {
 } from "../lib/practicalAssessment.js";
 import { applyPrivateFileHeaders, logPrivateFileAccess } from "../lib/privateFiles.js";
 import { prisma } from "../lib/prisma.js";
+import { publicApiUrl } from "../lib/publicApiUrl.js";
 import { assertFileSignature, practicalEvidenceUpload, privateFilePath, removePrivateFile } from "../lib/uploads.js";
 import { requireRole } from "../middleware/auth.js";
 
@@ -61,7 +62,10 @@ function streamRangeFile(
   createReadStream(filePath).pipe(res);
 }
 
-function serializeSubmission(row: Awaited<ReturnType<typeof getOrCreateCurrentPracticalSubmission>>) {
+function serializeSubmission(
+  req: Parameters<typeof publicApiUrl>[0],
+  row: Awaited<ReturnType<typeof getOrCreateCurrentPracticalSubmission>>,
+) {
   return {
     id: row.id,
     status: row.status,
@@ -77,7 +81,7 @@ function serializeSubmission(row: Awaited<ReturnType<typeof getOrCreateCurrentPr
           fileName: row.evidenceFileName,
           mimeType: row.evidenceMimeType,
           sizeBytes: row.evidenceSizeBytes,
-          url: "/api/practical-assessment/evidence/file",
+          url: publicApiUrl(req, "/api/practical-assessment/evidence/file"),
         }
       : null,
     submittedAt: row.submittedAt,
@@ -107,7 +111,10 @@ practicalAssessmentRouter.get("/state", async (req, res) => {
       title: tutorial.asset.title,
       fileName: tutorial.asset.fileName,
       isFallback: tutorial.isFallback,
-      streamUrl: `/api/practical-assessment/assets/tutorial/stream?v=${tutorial.asset.version}`,
+      streamUrl: publicApiUrl(
+        req,
+        `/api/practical-assessment/assets/tutorial/stream?v=${tutorial.asset.version}`,
+      ),
     },
     assignment: {
       id: assignment.asset.id,
@@ -115,10 +122,16 @@ practicalAssessmentRouter.get("/state", async (req, res) => {
       title: assignment.asset.title,
       fileName: assignment.asset.fileName,
       isFallback: assignment.isFallback,
-      inlineUrl: `/api/practical-assessment/assets/assignment/file?v=${assignment.asset.version}`,
-      downloadUrl: `/api/practical-assessment/assets/assignment/file?download=1&v=${assignment.asset.version}`,
+      inlineUrl: publicApiUrl(
+        req,
+        `/api/practical-assessment/assets/assignment/file?v=${assignment.asset.version}`,
+      ),
+      downloadUrl: publicApiUrl(
+        req,
+        `/api/practical-assessment/assets/assignment/file?download=1&v=${assignment.asset.version}`,
+      ),
     },
-    submission: serializeSubmission(submission),
+    submission: serializeSubmission(req, submission),
   });
 });
 
@@ -186,7 +199,7 @@ practicalAssessmentRouter.post("/tutorial-progress", async (req, res) => {
     },
   });
 
-  res.json({ submission: serializeSubmission(updated) });
+  res.json({ submission: serializeSubmission(req, updated) });
 });
 
 practicalAssessmentRouter.put("/draft", async (req, res) => {
@@ -207,7 +220,7 @@ practicalAssessmentRouter.put("/draft", async (req, res) => {
     },
   });
 
-  res.json({ submission: serializeSubmission(updated) });
+  res.json({ submission: serializeSubmission(req, updated) });
 });
 
 practicalAssessmentRouter.post("/evidence", practicalEvidenceUpload.single("file"), async (req, res) => {
@@ -238,7 +251,7 @@ practicalAssessmentRouter.post("/evidence", practicalEvidenceUpload.single("file
     await removePrivateFile(previousPath);
   }
 
-  res.status(201).json({ submission: serializeSubmission(updated) });
+  res.status(201).json({ submission: serializeSubmission(req, updated) });
 });
 
 practicalAssessmentRouter.delete("/evidence", async (req, res) => {
@@ -258,7 +271,7 @@ practicalAssessmentRouter.delete("/evidence", async (req, res) => {
     },
   });
   if (previousPath) await removePrivateFile(previousPath);
-  res.json({ submission: serializeSubmission(updated) });
+  res.json({ submission: serializeSubmission(req, updated) });
 });
 
 practicalAssessmentRouter.get("/evidence/file", async (req, res) => {
@@ -295,14 +308,14 @@ practicalAssessmentRouter.post("/submit", async (req, res) => {
       where: { idempotencyKey },
     });
     if (existingByKey && existingByKey.memberProfileId === profile.id) {
-      res.json({ submission: serializeSubmission(existingByKey), deduplicated: true });
+      res.json({ submission: serializeSubmission(req, existingByKey), deduplicated: true });
       return;
     }
   }
 
   const submission = await getOrCreateCurrentPracticalSubmission(profile.id);
   if (submission.status === "SUBMITTED" || submission.status === "UNDER_REVIEW" || submission.status === "PASSED") {
-    res.json({ submission: serializeSubmission(submission), deduplicated: true });
+    res.json({ submission: serializeSubmission(req, submission), deduplicated: true });
     return;
   }
 
@@ -366,5 +379,5 @@ practicalAssessmentRouter.post("/submit", async (req, res) => {
     return row;
   });
 
-  res.json({ submission: serializeSubmission(updated), deduplicated: false });
+  res.json({ submission: serializeSubmission(req, updated), deduplicated: false });
 });

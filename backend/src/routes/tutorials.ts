@@ -4,6 +4,7 @@ import { z } from "zod";
 import { badRequest, conflict, forbidden, notFound } from "../lib/http.js";
 import { applyPrivateFileHeaders, logPrivateFileAccess } from "../lib/privateFiles.js";
 import { prisma } from "../lib/prisma.js";
+import { publicApiUrl } from "../lib/publicApiUrl.js";
 import { assertVideoSignature, privateFilePath, removePrivateFile, videoUpload } from "../lib/uploads.js";
 import { requireRole } from "../middleware/auth.js";
 
@@ -90,6 +91,7 @@ tutorialsRouter.get("/active", requireRole("MEMBER", "ADMIN"), async (req, res) 
       version: video.version,
       durationSeconds: video.durationSeconds,
       createdAt: video.createdAt,
+      streamUrl: publicApiUrl(req, `/api/tutorials/${video.id}/stream`),
       completed: progress?.completed === true,
       completedAt: progress?.completedAt ?? null,
       watchedSeconds: progress?.watchedSeconds ?? 0,
@@ -250,14 +252,17 @@ const adminTutorialSelect = {
   createdAt: true,
 } as const;
 
-tutorialsRouter.get("/", async (_req, res) => {
+tutorialsRouter.get("/", async (req, res) => {
   const tutorials = await prisma.tutorialVideo.findMany({
     orderBy: { createdAt: "asc" },
     select: adminTutorialSelect,
   });
   const count = tutorials.length;
   res.json({
-    tutorials,
+    tutorials: tutorials.map((tutorial) => ({
+      ...tutorial,
+      streamUrl: publicApiUrl(req, `/api/tutorials/${tutorial.id}/stream`),
+    })),
     limit: MAX_OFFICIAL_TUTORIALS,
     count,
     remaining: Math.max(0, MAX_OFFICIAL_TUTORIALS - count),

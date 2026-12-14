@@ -29,7 +29,8 @@ export function createApp() {
   const app = express();
   app.set("trust proxy", 1);
   app.disable("x-powered-by");
-  app.use(helmet());
+  // cross-origin: allow frontends on another host to load streamed media (video/PDF)
+  app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   app.use(cors({
     origin: config.clientOrigins,
     credentials: true,
