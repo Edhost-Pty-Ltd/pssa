@@ -138,6 +138,17 @@ export async function getMemberDetail(memberProfileId: string) {
               submittedAt: true,
             },
           },
+          documents: {
+            select: {
+              id: true,
+              type: true,
+              originalName: true,
+              status: true,
+              reviewerNote: true,
+              createdAt: true,
+            },
+            orderBy: { createdAt: "asc" },
+          },
         },
       },
     },
@@ -152,6 +163,7 @@ export async function getMemberDetail(memberProfileId: string) {
     identityType,
     channels,
     application: user.applications[0] ?? null,
+    documents: user.documents,
     history: statusHistory.map((entry) => ({
       id: entry.id,
       from: entry.fromStatus,
