@@ -19,6 +19,12 @@ const searchSchema = z.object({
 
 publicMembersRouter.get("/members", async (req, res) => {
   const { q, scope, city, page, pageSize } = searchSchema.parse(req.query);
+  // The register is searchable, not browsable: an empty search returns nobody,
+  // so the full member list can't be pulled in one request.
+  if (!q && !scope && !city) {
+    res.json({ items: [], page, pageSize, total: 0 });
+    return;
+  }
   res.json(await searchPublicMembers({ q, scope, city, page, pageSize }));
 });
 
