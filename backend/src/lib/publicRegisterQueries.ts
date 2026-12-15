@@ -1,5 +1,7 @@
 import type { MemberStatus, Prisma } from "@prisma/client";
+import type { Request } from "express";
 import { liveCertificateStatus, serializePublicCertificate, type CertificateRow } from "./certificates.js";
+import { memberPublicPhotoUrl } from "./memberPhoto.js";
 import { prisma } from "./prisma.js";
 
 export type PublicRegisterQuery = {
@@ -90,6 +92,7 @@ const listSelect = {
   scope: true,
   memberStatus: true,
   validUntil: true,
+  photoPath: true,
   channels: { where: { status: "confirmed" as const }, select: { kind: true, value: true } },
   certificates: {
     orderBy: { issuedAt: "desc" as const },
@@ -111,7 +114,7 @@ const listSelect = {
 
 type ListRow = Prisma.MemberProfileGetPayload<{ select: typeof listSelect }>;
 
-function toListItem(row: ListRow, now = new Date()) {
+function toListItem(req: Request, row: ListRow, now = new Date()) {
   const certificate = row.certificates[0] ?? null;
   if (!certificate) return null;
   const validUntil = row.validUntil ?? certificate.validUntil;
@@ -132,12 +135,13 @@ function toListItem(row: ListRow, now = new Date()) {
     /** Alias for older frontend RegisterMember typing. */
     memberStatus: status,
     validUntil,
+    photoUrl: memberPublicPhotoUrl(req, row.id, row.photoPath),
     channels: row.channels.map((channel) => ({ kind: channel.kind, value: channel.value })),
   };
 }
 
 /** Public register list. Pending applicants (no membership / no certificate) are omitted. */
-export async function searchPublicMembers(query: PublicRegisterQuery) {
+export async function searchPublicMembers(query: PublicRegisterQuery, req: Request) {
   const page = Math.max(1, query.page ?? 1);
   const pageSize = Math.min(50, Math.max(1, query.pageSize ?? 20));
   const where = searchWhere(query);
@@ -154,7 +158,9 @@ export async function searchPublicMembers(query: PublicRegisterQuery) {
     }),
   ]);
 
-  const items = rows.map((row) => toListItem(row, now)).filter((item): item is NonNullable<typeof item> => item !== null);
+  const items = rows
+    .map((row) => toListItem(req, row, now))
+    .filter((item): item is NonNullable<typeof item> => item !== null);
   return { items, page, pageSize, total };
 }
 
@@ -166,6 +172,7 @@ const detailSelect = {
   scope: true,
   memberStatus: true,
   validUntil: true,
+  photoPath: true,
   channels: { where: { status: "confirmed" as const }, select: { kind: true, value: true, status: true } },
   certificates: {
     orderBy: { issuedAt: "desc" as const },
@@ -189,7 +196,7 @@ const detailSelect = {
  * One public profile by MemberProfile id or certificate number.
  * Returns the live-check `{ certificate }` payload, or null if not publicly visible.
  */
-export async function publicMemberCertificate(ref: string) {
+export async function publicMemberCertificate(ref: string, req?: Request) {
   const raw = ref.trim();
   if (!raw) return null;
 
@@ -219,5 +226,6 @@ export async function publicMemberCertificate(ref: string) {
     certificate,
     profile: row,
     channels: row.channels,
+    photoUrl: req ? memberPublicPhotoUrl(req, row.id, row.photoPath) : null,
   });
 }
