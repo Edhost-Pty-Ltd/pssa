@@ -1,3 +1,4 @@
+import { channelUrl } from "../../lib/links";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { initials, searchRegister, type RegisterMember, type RegisterPage } from "../../api/register";
@@ -269,12 +270,31 @@ function MemberCard({ member: m }: { member: RegisterMember }) {
             <div className="mt-4">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted">Verified channels</p>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {m.channels.map((c) => (
-                  <li key={`${c.kind}-${c.value}`} className="flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-sm text-ink">
-                    <span className="text-green-dark"><Icon name="check" size={14} /></span>
-                    {CHANNEL_LABELS[c.kind] ?? c.kind}: {c.value.replace(/^https:\/\/(www\.)?/, "")}
-                  </li>
-                ))}
+                {m.channels.map((c) => {
+                  const url = channelUrl(c.kind, c.value);
+                  const text = `${CHANNEL_LABELS[c.kind] ?? c.kind}: ${c.value.replace(/^https:\/\/(www\.)?/, "")}`;
+                  return (
+                    <li key={`${c.kind}-${c.value}`}>
+                      {/* Opens the member's real social media page in a new tab */}
+                      {url ? (
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer nofollow"
+                          className="flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-sm text-ink underline-offset-2 transition hover:bg-green-soft hover:text-green-dark hover:underline"
+                        >
+                          <span className="text-green-dark"><Icon name="check" size={14} /></span>
+                          {text}
+                        </a>
+                      ) : (
+                        <span className="flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-sm text-ink">
+                          <span className="text-green-dark"><Icon name="check" size={14} /></span>
+                          {text}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}

@@ -1,3 +1,4 @@
+import { channelUrl } from "../../lib/links";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Icon } from "../../components/Icon";
@@ -220,15 +221,15 @@ const CHANNEL_LABELS: Record<string, string> = { facebook: "Facebook", instagram
 
 function ChannelRow({ channel }: { channel: VerifiedChannel }) {
   const label = CHANNEL_LABELS[channel.kind] ?? channel.kind;
-  const isLink = channel.value.startsWith("https://");
+  const url = channelUrl(channel.kind, channel.value);
   return (
     <li className="flex items-center gap-3 rounded-xl border border-line px-4 py-3">
       <span className="text-green-dark">
         <Icon name="check" size={18} />
       </span>
       <div className="min-w-0 flex-1">
-        {isLink ? (
-          <a href={channel.value} target="_blank" rel="noopener noreferrer nofollow" className="block truncate font-semibold text-ink underline">
+        {url ? (
+          <a href={url} target="_blank" rel="noopener noreferrer nofollow" className="block truncate font-semibold text-ink underline">
             {channel.value.replace(/^https:\/\/(www\.)?/, "")}
           </a>
         ) : (
