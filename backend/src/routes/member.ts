@@ -186,6 +186,7 @@ function identityComplete(profile: LoadedMember["memberProfile"]) {
 function profileComplete(profile: LoadedMember["memberProfile"]) {
   // tradingName is optional (mentor): members may trade under their own name.
   // Identity may be SA ID or passport (KG identityType).
+  // Profile photo is required before apply; existing Active members are unaffected.
   return Boolean(
     profile &&
       hasText(profile.firstName) &&
@@ -194,7 +195,8 @@ function profileComplete(profile: LoadedMember["memberProfile"]) {
       identityComplete(profile) &&
       hasText(profile.physicalAddress) &&
       hasText(profile.city) &&
-      hasText(profile.scope),
+      hasText(profile.scope) &&
+      Boolean(profile.photoPath),
   );
 }
 
