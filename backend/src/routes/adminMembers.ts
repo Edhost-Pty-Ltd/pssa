@@ -8,8 +8,10 @@ import {
 } from "../lib/adminMemberQueries.js";
 import { liveCertificateStatus } from "../lib/certificates.js";
 import { conflict, notFound } from "../lib/http.js";
+import { sendProfilePhotoFile } from "../lib/memberPhoto.js";
 import { notifyMemberStatusChange } from "../lib/notifications.js";
 import { prisma } from "../lib/prisma.js";
+import { removePrivateFile } from "../lib/uploads.js";
 import { requireRole } from "../middleware/auth.js";
 
 /**
@@ -40,13 +42,50 @@ const statusSchema = z.object({
 
 adminMembersRouter.get("/members", async (req, res) => {
   const query = memberListSchema.parse(req.query);
-  res.json(await listMembers(query));
+  res.json(await listMembers(query, req));
 });
 
 adminMembersRouter.get("/members/:id", async (req, res) => {
-  const member = await getMemberDetail(String(req.params.id));
+  const member = await getMemberDetail(String(req.params.id), req);
   if (!member) throw notFound("Member not found.");
   res.json({ member });
+});
+
+adminMembersRouter.get("/members/:id/photo", async (req, res) => {
+  const profile = await prisma.memberProfile.findUnique({
+    where: { id: String(req.params.id) },
+    select: { photoPath: true },
+  });
+  if (!profile?.photoPath) throw notFound("Profile photo not found.");
+  sendProfilePhotoFile(res, profile.photoPath);
+});
+
+adminMembersRouter.delete("/members/:id/photo", async (req, res) => {
+  const profile = await prisma.memberProfile.findUnique({
+    where: { id: String(req.params.id) },
+    select: { id: true, photoPath: true },
+  });
+  if (!profile) throw notFound("Member not found.");
+  if (!profile.photoPath) {
+    res.status(204).end();
+    return;
+  }
+  await prisma.memberProfile.update({
+    where: { id: profile.id },
+    data: { photoPath: null },
+  });
+  await removePrivateFile(profile.photoPath).catch(() => {});
+  await prisma.auditLog.create({
+    data: {
+      actorId: req.user!.id,
+      action: "member.photo_removed",
+      entityType: "member_profile",
+      entityId: profile.id,
+      reason: "Admin removed profile photo",
+      conflictDeclared: true,
+    },
+  });
+  res.status(204).end();
 });
 
 adminMembersRouter.get("/members/:id/history", async (req, res) => {

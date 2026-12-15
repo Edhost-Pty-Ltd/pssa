@@ -22,6 +22,7 @@ import { examRouter } from "./routes/exam.js";
 import { practicalAssessmentRouter } from "./routes/practicalAssessment.js";
 import { adminPracticalAssessmentRouter } from "./routes/adminPracticalAssessment.js";
 import { publicMembersRouter } from "./routes/publicMembers.js";
+import { publicMemberPhotoRouter } from "./routes/publicMemberPhoto.js";
 import { verifyRouter } from "./routes/verify.js";
 import { complaintsRouter } from "./routes/complaints.js";
 
@@ -49,6 +50,7 @@ export function createApp() {
     }
   });
   api.use("/search", publicMembersRouter);
+  api.use("/public", publicMemberPhotoRouter);
   api.use("/verify", verifyRouter);
   api.use("/complaints", complaintsRouter);
   api.use("/auth", authRouter);

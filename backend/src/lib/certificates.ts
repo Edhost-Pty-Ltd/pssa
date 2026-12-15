@@ -81,8 +81,11 @@ export function serializeCertificate(certificate: CertificateRow, liveStatus: Pu
 /** Public live-check payload — matches Tshepang’s CertificateCheck shape. */
 export function serializePublicCertificate(input: {
   certificate: CertificateRow;
-  profile: Pick<MemberProfile, "firstName" | "lastName" | "tradingName" | "scope" | "memberStatus" | "validUntil">;
+  profile: Pick<MemberProfile, "firstName" | "lastName" | "tradingName" | "scope" | "memberStatus" | "validUntil"> & {
+    id?: string;
+  };
   channels: Array<Pick<Channel, "kind" | "value" | "status">>;
+  photoUrl?: string | null;
   now?: Date;
 }) {
   const now = input.now ?? new Date();
@@ -97,6 +100,7 @@ export function serializePublicCertificate(input: {
     status,
     validFrom: input.certificate.validFrom,
     validUntil,
+    photoUrl: input.photoUrl ?? null,
     channels: input.channels
       .filter((channel) => channel.status === "confirmed")
       .map((channel) => ({ kind: channel.kind, value: channel.value })),
@@ -164,12 +168,14 @@ export async function findCertificateByNumber(number: string) {
       ...certificateSelect,
       member: {
         select: {
+          id: true,
           firstName: true,
           lastName: true,
           tradingName: true,
           scope: true,
           memberStatus: true,
           validUntil: true,
+          photoPath: true,
           channels: {
             where: { status: "confirmed" },
             select: { kind: true, value: true, status: true },

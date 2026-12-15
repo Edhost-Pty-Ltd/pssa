@@ -1,5 +1,7 @@
 import type { MemberStatus, Prisma } from "@prisma/client";
+import type { Request } from "express";
 import { liveCertificateStatus, serializeCertificate } from "./certificates.js";
+import { memberAdminPhotoUrl } from "./memberPhoto.js";
 import { prisma } from "./prisma.js";
 
 export type MemberListQuery = {
@@ -19,6 +21,7 @@ const memberListSelect = {
   memberStatus: true,
   validFrom: true,
   validUntil: true,
+  photoPath: true,
   createdAt: true,
   updatedAt: true,
   user: { select: { id: true, email: true } },
@@ -53,7 +56,10 @@ function searchWhere(q: string): Prisma.MemberProfileWhereInput {
   };
 }
 
-function serializeListedMember(row: Prisma.MemberProfileGetPayload<{ select: typeof memberListSelect }>) {
+function serializeListedMember(
+  row: Prisma.MemberProfileGetPayload<{ select: typeof memberListSelect }>,
+  req?: Request,
+) {
   const certificate = row.certificates[0] ?? null;
   return {
     id: row.id,
@@ -69,6 +75,11 @@ function serializeListedMember(row: Prisma.MemberProfileGetPayload<{ select: typ
     validUntil: row.validUntil,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
+    photoUrl: req
+      ? memberAdminPhotoUrl(req, row.id, row.photoPath)
+      : row.photoPath
+        ? `/api/admin/members/${row.id}/photo`
+        : null,
     certificate: certificate
       ? serializeCertificate(certificate, liveCertificateStatus(row, certificate))
       : null,
@@ -76,7 +87,7 @@ function serializeListedMember(row: Prisma.MemberProfileGetPayload<{ select: typ
 }
 
 /** Paginated member directory for the admin Members screen. */
-export async function listMembers(query: MemberListQuery) {
+export async function listMembers(query: MemberListQuery, req?: Request) {
   const page = query.page ?? 1;
   const pageSize = query.pageSize ?? 20;
   const q = query.q?.trim();
@@ -96,10 +107,10 @@ export async function listMembers(query: MemberListQuery) {
     }),
   ]);
 
-  return { items: rows.map(serializeListedMember), page, pageSize, total };
+  return { items: rows.map((row) => serializeListedMember(row, req)), page, pageSize, total };
 }
 
-export async function getMemberDetail(memberProfileId: string) {
+export async function getMemberDetail(memberProfileId: string, req?: Request) {
   const row = await prisma.memberProfile.findUnique({
     where: { id: memberProfileId },
     select: {
@@ -157,7 +168,7 @@ export async function getMemberDetail(memberProfileId: string) {
 
   const { statusHistory, physicalAddress, city, identityType, channels, user, ...listed } = row;
   return {
-    ...serializeListedMember({ ...listed, user: { id: user.id, email: user.email } }),
+    ...serializeListedMember({ ...listed, user: { id: user.id, email: user.email } }, req),
     physicalAddress,
     city,
     identityType,

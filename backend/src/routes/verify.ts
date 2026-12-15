@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { findCertificateByNumber, serializePublicCertificate } from "../lib/certificates.js";
 import { notFound } from "../lib/http.js";
+import { memberPublicPhotoUrl } from "../lib/memberPhoto.js";
 
 /**
  * Public live-check for a certificate number.
@@ -24,6 +25,7 @@ verifyRouter.get("/:certificateNumber", async (req, res) => {
       certificate,
       profile: certificate.member,
       channels: certificate.member.channels,
+      photoUrl: memberPublicPhotoUrl(req, certificate.member.id, certificate.member.photoPath),
     }),
   });
 });

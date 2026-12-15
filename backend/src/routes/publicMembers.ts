@@ -25,11 +25,11 @@ publicMembersRouter.get("/members", async (req, res) => {
     res.json({ items: [], page, pageSize, total: 0 });
     return;
   }
-  res.json(await searchPublicMembers({ q, scope, city, page, pageSize }));
+  res.json(await searchPublicMembers({ q, scope, city, page, pageSize }, req));
 });
 
 publicMembersRouter.get("/members/:id", async (req, res) => {
-  const certificate = await publicMemberCertificate(String(req.params.id ?? ""));
+  const certificate = await publicMemberCertificate(String(req.params.id ?? ""), req);
   if (!certificate) throw notFound("Member not found.");
   res.json({ certificate });
 });
