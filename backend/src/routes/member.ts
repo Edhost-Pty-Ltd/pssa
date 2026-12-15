@@ -20,7 +20,12 @@ import { generateOtp, hashOtp, OTP_SETTINGS, otpMatches } from "../lib/otp.js";
 import { prisma } from "../lib/prisma.js";
 import { applyPrivateFileHeaders, logPrivateFileAccess } from "../lib/privateFiles.js";
 import { retainUntilForDocument } from "../lib/retentionQueries.js";
-import { assertFileSignature, complaintUpload, documentUpload, privateFilePath, removePrivateFile } from "../lib/uploads.js";
+import {
+  memberSelfPhotoUrl,
+  sendProfilePhotoFile,
+  storeProfilePhoto,
+} from "../lib/memberPhoto.js";
+import { assertFileSignature, complaintUpload, documentUpload, privateFilePath, profilePhotoUpload, removePrivateFile } from "../lib/uploads.js";
 import { requireRole } from "../middleware/auth.js";
 
 /**
@@ -88,6 +93,7 @@ const profileSelect = {
       memberStatus: true,
       validFrom: true,
       validUntil: true,
+      photoPath: true,
       createdAt: true,
       updatedAt: true,
       channels: { select: channelSelect, orderBy: { createdAt: "asc" as const } },
@@ -109,14 +115,15 @@ async function loadMember(userId: string) {
   return user;
 }
 
-function serializeProfile(user: LoadedMember) {
+function serializeProfile(user: LoadedMember, photoUrl: string | null = null) {
   const { applications: _apps, ...rest } = user;
+  const { photoPath: _photoPath, ...memberProfile } = user.memberProfile!;
   return {
     ...rest,
     memberProfile: {
-      ...user.memberProfile!,
-      idNumber: maskIdNumber(user.memberProfile!.idNumber),
-    },
+      ...memberProfile,
+      photoUrl,
+      idNumber: maskIdNumber(user.memberProfile!.idNumber),    },
   };
 }
 
@@ -436,7 +443,30 @@ const updateSchema = z
   .refine((body) => Object.values(body).some((value) => value !== undefined), { error: "Provide at least one field to update." });
 
 memberRouter.get("/profile", async (req, res) => {
-  res.json({ profile: serializeProfile(await loadMember(req.user!.id)) });
+  const user = await loadMember(req.user!.id);
+  res.json({
+    profile: serializeProfile(user, memberSelfPhotoUrl(req, user.memberProfile!.photoPath)),
+  });
+});
+
+memberRouter.post("/profile/photo", profilePhotoUpload.single("file"), async (req, res) => {
+  if (!req.file) throw badRequest("Upload a photo file.", { fields: { file: "is required" } });
+  await assertFileSignature(req.file);
+  const user = await loadMember(req.user!.id);
+  const previous = user.memberProfile!.photoPath;
+  const storedName = await storeProfilePhoto(req.file);
+  await prisma.memberProfile.update({
+    where: { id: user.memberProfile!.id },
+    data: { photoPath: storedName },
+  });
+  if (previous) await removePrivateFile(previous).catch(() => {});
+  res.status(201).json({ photoUrl: memberSelfPhotoUrl(req, storedName) });
+});
+
+memberRouter.get("/profile/photo", async (req, res) => {
+  const user = await loadMember(req.user!.id);
+  if (!user.memberProfile!.photoPath) throw notFound("Profile photo not found.");
+  sendProfilePhotoFile(res, user.memberProfile!.photoPath);
 });
 
 memberRouter.patch("/profile", async (req, res) => {
@@ -505,7 +535,10 @@ memberRouter.patch("/profile", async (req, res) => {
     }
   });
 
-  res.json({ profile: serializeProfile(await loadMember(current.id)) });
+  const updated = await loadMember(current.id);
+  res.json({
+    profile: serializeProfile(updated, memberSelfPhotoUrl(req, updated.memberProfile!.photoPath)),
+  });
 });
 
 memberRouter.get("/certificate", async (req, res) => {

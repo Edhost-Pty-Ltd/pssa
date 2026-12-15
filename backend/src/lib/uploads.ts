@@ -35,6 +35,26 @@ export const documentUpload = multer({
   fileFilter: documentFileFilter,
 });
 
+const PROFILE_PHOTO_TYPES: Record<string, string> = {
+  "image/jpeg": ".jpg",
+  "image/png": ".png",
+  "image/webp": ".webp",
+};
+
+/** Member profile photos — JPG/PNG/WebP, max 2 MB. */
+export const profilePhotoUpload = multer({
+  storage: multer.diskStorage({
+    destination: PRIVATE_DIR,
+    filename: (_req, file, cb) =>
+      cb(null, `${randomBytes(16).toString("hex")}${PROFILE_PHOTO_TYPES[file.mimetype] ?? ""}`),
+  }),
+  limits: { fileSize: 2 * 1024 * 1024, files: 1 },
+  fileFilter: (_req, file, cb) => {
+    if (PROFILE_PHOTO_TYPES[file.mimetype]) cb(null, true);
+    else cb(badRequest("Unsupported file type. Upload a JPG, PNG or WebP photo."));
+  },
+});
+
 /** Complaint evidence / member response attachments — up to five files per request. */
 export const complaintUpload = multer({
   storage: documentDiskStorage,

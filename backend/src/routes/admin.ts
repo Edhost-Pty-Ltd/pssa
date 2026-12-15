@@ -7,6 +7,7 @@ import { ensureCertificatePdf } from "../lib/certificatePdf.js";
 import { issueCertificateOnActivation, liveCertificateStatus, serializeCertificate } from "../lib/certificates.js";
 import { attemptHistory, hasPassedEntranceExam, tutorialCompletion } from "../lib/examReviewQueries.js";
 import { conflict, notFound } from "../lib/http.js";
+import { memberAdminPhotoUrl } from "../lib/memberPhoto.js";
 import { applyPrivateFileHeaders, logPrivateFileAccess } from "../lib/privateFiles.js";
 import { notifyApplicationDecision } from "../lib/notifications.js";
 import { prisma } from "../lib/prisma.js";
@@ -90,6 +91,7 @@ adminRouter.get("/applications/:id", async (req, res) => {
               physicalAddress: true,
               city: true,
               memberStatus: true,
+              photoPath: true,
               channels: true,
             },
           },
@@ -140,7 +142,24 @@ adminRouter.get("/applications/:id", async (req, res) => {
     recordingApproval: false,
   });
 
-  res.json({ application, activation });
+  const profile = application.user.memberProfile;
+  const applicationOut = profile
+    ? {
+        ...application,
+        user: {
+          ...application.user,
+          memberProfile: (() => {
+            const { photoPath, ...rest } = profile;
+            return {
+              ...rest,
+              photoUrl: memberAdminPhotoUrl(req, profile.id, photoPath),
+            };
+          })(),
+        },
+      }
+    : application;
+
+  res.json({ application: applicationOut, activation });
 });
 
 const decisionSchema = z.object({
