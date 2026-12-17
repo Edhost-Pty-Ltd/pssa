@@ -16,6 +16,8 @@ export interface CertificateCheck {
   status: PublicMemberStatus;
   validFrom: string | null;
   validUntil: string;
+  /** Public photo URL (active members only), or null */
+  photoUrl?: string | null;
   channels: VerifiedChannel[];
   checkedAt: string;
 }

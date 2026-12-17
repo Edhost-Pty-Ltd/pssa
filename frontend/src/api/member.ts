@@ -39,6 +39,8 @@ export interface MemberProfile {
     physicalAddress: string | null;
     city: string | null;
     memberStatus: string | null;
+    /** Full URL of the member's own profile photo, or null if none yet */
+    photoUrl?: string | null;
     channels: Channel[];
   };
   documents: MemberDocument[];
@@ -60,6 +62,12 @@ export interface ProfileChanges {
 }
 
 export const getProfile = (signal?: AbortSignal) => api<{ profile: MemberProfile }>("/member/profile", { signal });
+
+export function uploadProfilePhoto(file: File) {
+  const form = new FormData();
+  form.append("file", file);
+  return api<{ photoUrl: string }>("/member/profile/photo", { form });
+}
 
 export const updateProfile = (changes: ProfileChanges) => api<{ profile: MemberProfile }>("/member/profile", { method: "PATCH", body: changes });
 

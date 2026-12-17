@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { initials, searchRegister, type RegisterMember, type RegisterPage } from "../../api/register";
 import { Icon } from "../../components/Icon";
 import { SiteFooter } from "../../components/site/SiteFooter";
+import { MemberAvatar } from "../../components/site/MemberAvatar";
 import { SiteHeader } from "../../components/site/SiteHeader";
 import { PUBLIC_MEMBER_STATUS, Status } from "../../components/ui";
 import { errorMessage } from "../../lib/api";
@@ -241,9 +242,7 @@ function MemberCard({ member: m }: { member: RegisterMember }) {
   return (
     <li className="rounded-2xl border border-line bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-start gap-4">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-green-soft font-semibold text-green-dark">
-          {initials(m.name)}
-        </span>
+        <MemberAvatar photoUrl={m.photoUrl} name={m.name} initials={initials(m.name)} size={56} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-3">
             <h3 className="text-lg font-semibold text-ink">{m.name}</h3>

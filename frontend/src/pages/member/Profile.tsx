@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { getProfile, updateProfile, type Channel, type IdentityType, type MemberProfile, type ProfileChanges } from "../../api/member";
+import { ProfilePhoto } from "../../components/member/ProfilePhoto";
 import { Button, ButtonLink, ErrorState, LoadingState, Notice, Panel, SelectField, StatusBadge, TextArea, TextField } from "../../components/ui";
 import { useAuth } from "../../context/auth-context";
 import { ApiError, errorMessage } from "../../lib/api";
@@ -281,6 +282,14 @@ export default function Profile() {
           <h1>Your profile</h1>
           <p>Tell us who you are and how you trade. We check these details during verification.</p>
         </div>
+      </div>
+
+      <div style={{ maxWidth: 820, marginBottom: 18 }}>
+        <ProfilePhoto
+          photoUrl={p.photoUrl}
+          initials={`${p.firstName?.[0] ?? ""}${p.lastName?.[0] ?? ""}`.toUpperCase() || "?"}
+          onChange={(photoUrl) => setProfile({ ...profile, memberProfile: { ...p, photoUrl } })}
+        />
       </div>
 
       <form onSubmit={onSubmit} noValidate style={{ display: "grid", gap: 18, maxWidth: 820 }}>

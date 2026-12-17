@@ -1,3 +1,4 @@
+import { MemberAvatar } from "../../components/site/MemberAvatar";
 import { channelUrl } from "../../lib/links";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -180,13 +181,23 @@ function CertificateResult({ certificate: c }: { certificate: CertificateCheck }
         <Icon name="shield" size={18} /> Verified by PSSA. This result is live.
       </div>
       <div className="p-6 sm:p-8">
-        <Status of={PUBLIC_MEMBER_STATUS} value={c.status} />
-        <h2 className="mt-4 font-display text-3xl font-semibold text-navy">{name}</h2>
-        {c.tradingName && (
-          <p className="mt-1 text-muted">
-            Trading as <b className="text-ink">{c.tradingName}</b>
-          </p>
-        )}
+        <div className="flex flex-wrap items-center gap-5">
+          <MemberAvatar
+            photoUrl={c.photoUrl}
+            name={name}
+            initials={`${c.firstName[0] ?? ""}${c.lastName[0] ?? ""}`.toUpperCase()}
+            size={88}
+          />
+          <div className="min-w-0">
+            <Status of={PUBLIC_MEMBER_STATUS} value={c.status} />
+            <h2 className="mt-3 font-display text-3xl font-semibold text-navy">{name}</h2>
+            {c.tradingName && (
+              <p className="mt-1 text-muted">
+                Trading as <b className="text-ink">{c.tradingName}</b>
+              </p>
+            )}
+          </div>
+        </div>
 
         <dl className="mt-6 grid gap-4 rounded-xl bg-soft p-5 sm:grid-cols-2">
           <Detail label="Certificate number" value={<span className="font-mono">{c.number}</span>} />

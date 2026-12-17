@@ -14,6 +14,7 @@ import { getPracticalState, type PracticalState } from "../../api/practicalAsses
 import { Button, ButtonLink, ErrorState, LoadingState, Notice, Panel } from "../../components/ui";
 import { useAuth } from "../../context/auth-context";
 import { errorMessage } from "../../lib/api";
+import PdfFrame from "../../components/member/PdfFrame";
 
 export default function Assessment() {
   const [state, setState] = useState<PracticalState | null>(null);
@@ -90,7 +91,7 @@ export default function Assessment() {
           This is a fictional simulation. Do not contact a real customer, place an order, spend money, or share anyone&apos;s personal information.
         </p>
         <div style={{ border: "1px solid #d9e1e8", borderRadius: 12, overflow: "hidden", background: "#f8fafb" }}>
-          <iframe
+          <PdfFrame
             title="PSSA Practical Assignment Brief"
             src={assignment.inlineUrl}
             style={{ width: "100%", height: 520, border: 0, display: "block" }}

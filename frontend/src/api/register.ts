@@ -14,6 +14,8 @@ export interface RegisterMember {
   status: PublicMemberStatus;
   validUntil: string | null;
   number: string | null;
+  /** Public photo URL (active members only), or null */
+  photoUrl?: string | null;
   channels: RegisterChannel[];
 }
 
