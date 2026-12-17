@@ -7,8 +7,6 @@ import { Faq } from "./landing/Faq";
 import { FinalCta } from "./landing/FinalCta";
 import { Gates } from "./landing/Gates";
 import { Hero } from "./landing/Hero";
-import { LiveStatus } from "./landing/LiveStatus";
-import { ProfileAnatomy } from "./landing/ProfileAnatomy";
 import { Standards } from "./landing/Standards";
 import { TrustGap } from "./landing/TrustGap";
 import { useSmoothScroll } from "./landing/motion";
@@ -23,16 +21,22 @@ export default function Landing() {
       <SiteHeader transparent />
       <main>
         <Hero />
+        {/* The sections follow the header order (About, Membership, Buy safely,
+            Standards, Raise a concern) and alternate white / navy backgrounds. */}
+        {/* About */}
         <WhatIsShopper />
-        <TrustGap />
         <VerificationPipeline />
-        <ProfileAnatomy />
-        <CheckBeforeYouPay />
-        <LiveStatus />
+        {/* Membership */}
         <Audiences />
         <Gates />
-        <Complaints />
+        {/* Buy safely */}
+        <CheckBeforeYouPay />
+        <TrustGap />
+        {/* Standards */}
         <Standards />
+        {/* Raise a concern */}
+        <Complaints />
+        {/* Questions, answered */}
         <Faq />
         <FinalCta />
       </main>
@@ -40,3 +44,4 @@ export default function Landing() {
     </div>
   );
 }
+

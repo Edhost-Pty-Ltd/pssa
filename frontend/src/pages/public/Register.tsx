@@ -1,11 +1,14 @@
+import { channelUrl } from "../../lib/links";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { initials, searchRegister, type RegisterMember, type RegisterPage } from "../../api/register";
 import { Icon } from "../../components/Icon";
 import { SiteFooter } from "../../components/site/SiteFooter";
+import { MemberAvatar } from "../../components/site/MemberAvatar";
 import { SiteHeader } from "../../components/site/SiteHeader";
 import { PUBLIC_MEMBER_STATUS, Status } from "../../components/ui";
 import { errorMessage } from "../../lib/api";
+import { StepArt, Verdict } from "./RegisterExtras";
 
 const PAGE_SIZE = 10;
 
@@ -21,12 +24,15 @@ export default function Register() {
   const city = params.get("city") ?? "";
   const page = Math.max(1, Number(params.get("page")) || 1);
   const key = `${q}|${scope}|${city}|${page}`;
+  // Only look members up once someone has searched. We never list everyone.
+  const searched = Boolean(q || scope || city);
 
   const [result, setResult] = useState<Result | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const loading = result?.key !== key;
+  const loading = searched && result?.key !== key;
 
   useEffect(() => {
+    if (!searched) return;
     const controller = new AbortController();
     searchRegister(q, { scope, city, page, pageSize: PAGE_SIZE, signal: controller.signal })
       .then((data) => setResult({ key, data }))
@@ -34,7 +40,7 @@ export default function Register() {
         if ((err as Error).name !== "AbortError") setResult({ key, error: errorMessage(err) });
       });
     return () => controller.abort();
-  }, [q, scope, city, page, key, attempt]);
+  }, [q, scope, city, page, key, attempt, searched]);
 
   const goTo = (next: { q?: string; scope?: string; city?: string; page?: number }) => {
     const nextQ = next.q ?? q;
@@ -73,8 +79,9 @@ export default function Register() {
         </section>
 
         <section className="mx-auto max-w-5xl px-6 py-10" aria-live="polite">
+          {!searched && <BeforeYouSearch />}
           {loading && <Loading />}
-          {!loading && result && "error" in result && (
+          {searched && !loading && result && "error" in result && (
             <div className="flex gap-3 rounded-2xl bg-[var(--amber-soft)] p-6">
               <span className="text-[#9a6700]"><Icon name="warning" /></span>
               <div>
@@ -89,7 +96,8 @@ export default function Register() {
               </div>
             </div>
           )}
-          {!loading && result && "data" in result && <Results q={q} data={result.data} onPage={(p) => goTo({ page: p })} />}
+          {searched && !loading && result && "data" in result && <Verdict q={q} data={result.data} />}
+          {searched && !loading && result && "data" in result && <Results q={q} data={result.data} onPage={(p) => goTo({ page: p })} />}
         </section>
       </main>
       <SiteFooter />
@@ -128,7 +136,7 @@ function SearchForm({
             type="search"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder="e.g. Lerato or PSASA-2026-004821"
+            placeholder="e.g. Lerato or PSSA-2026-004821"
             maxLength={100}
             className="w-full bg-transparent py-3.5 text-base outline-none"
           />
@@ -142,8 +150,8 @@ function SearchForm({
           type="text"
           value={scope}
           onChange={(e) => setScope(e.target.value)}
-          placeholder="Filter by category / scope (e.g. Clothing, Homeware)"
-          aria-label="Filter by category or scope"
+          placeholder="Search by category (e.g. Clothing, Homeware)"
+          aria-label="Search by category"
           maxLength={80}
           className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/55 focus:border-green focus:bg-white/15 focus:outline-none"
         />
@@ -151,8 +159,8 @@ function SearchForm({
           type="text"
           value={city}
           onChange={(e) => setCity(e.target.value)}
-          placeholder="Filter by city (e.g. Johannesburg, Cape Town)"
-          aria-label="Filter by city"
+          placeholder="Search by city (e.g. Johannesburg, Cape Town)"
+          aria-label="Search by city"
           maxLength={80}
           className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/55 focus:border-green focus:bg-white/15 focus:outline-none"
         />
@@ -164,23 +172,14 @@ function SearchForm({
 function Results({ q, data, onPage }: { q: string; data: RegisterPage; onPage: (page: number) => void }) {
   const pages = Math.max(1, Math.ceil(data.total / data.pageSize));
 
+  // The red answer box above already says nobody matched, so keep this short.
   if (data.items.length === 0) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-8 text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-soft text-muted">
-          <Icon name="search" />
-        </span>
-        <h2 className="mt-4 font-display text-2xl font-semibold text-navy">
-          {q ? `No member matches "${q}"` : "No members are listed yet"}
-        </h2>
-        <p className="mx-auto mt-2 max-w-xl text-muted">
-          {q
-            ? "Check the spelling or try a certificate number. If someone claims to be a PSASA member but isn't listed here, they are not a current member."
-            : "Members appear here once they have been verified and approved."}
-        </p>
+      <div className="rounded-2xl border border-line bg-white p-6 text-center">
+        <p className="text-muted">Check the spelling, or try their certificate number instead.</p>
         {q && (
-          <Link to="/concern" className="mt-5 inline-flex items-center gap-2 font-semibold text-green-dark">
-            <Icon name="flag" size={16} /> Report a misleading membership claim
+          <Link to="/concern" className="mt-3 inline-flex items-center gap-2 font-semibold text-green-dark">
+            <Icon name="flag" size={16} /> Report someone falsely claiming to be a member
           </Link>
         )}
       </div>
@@ -243,9 +242,7 @@ function MemberCard({ member: m }: { member: RegisterMember }) {
   return (
     <li className="rounded-2xl border border-line bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-start gap-4">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-green-soft font-semibold text-green-dark">
-          {initials(m.name)}
-        </span>
+        <MemberAvatar photoUrl={m.photoUrl} name={m.name} initials={initials(m.name)} size={56} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-3">
             <h3 className="text-lg font-semibold text-ink">{m.name}</h3>
@@ -272,19 +269,38 @@ function MemberCard({ member: m }: { member: RegisterMember }) {
             <div className="mt-4">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted">Verified channels</p>
               <ul className="mt-2 flex flex-wrap gap-2">
-                {m.channels.map((c) => (
-                  <li key={`${c.kind}-${c.value}`} className="flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-sm text-ink">
-                    <span className="text-green-dark"><Icon name="check" size={14} /></span>
-                    {CHANNEL_LABELS[c.kind] ?? c.kind}: {c.value.replace(/^https:\/\/(www\.)?/, "")}
-                  </li>
-                ))}
+                {m.channels.map((c) => {
+                  const url = channelUrl(c.kind, c.value);
+                  const text = `${CHANNEL_LABELS[c.kind] ?? c.kind}: ${c.value.replace(/^https:\/\/(www\.)?/, "")}`;
+                  return (
+                    <li key={`${c.kind}-${c.value}`}>
+                      {/* Opens the member's real social media page in a new tab */}
+                      {url ? (
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer nofollow"
+                          className="flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-sm text-ink underline-offset-2 transition hover:bg-green-soft hover:text-green-dark hover:underline"
+                        >
+                          <span className="text-green-dark"><Icon name="check" size={14} /></span>
+                          {text}
+                        </a>
+                      ) : (
+                        <span className="flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-sm text-ink">
+                          <span className="text-green-dark"><Icon name="check" size={14} /></span>
+                          {text}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
 
           {!active && (
             <p className="mt-4 rounded-xl bg-[var(--amber-soft)] px-4 py-3 text-sm text-ink">
-              Not a current PSASA member. Don't pay anyone on the strength of a PSASA badge or certificate for this person.
+              Not a current PSSA member. Don't pay anyone on the strength of a PSSA badge or certificate for this person.
             </p>
           )}
 
@@ -296,6 +312,32 @@ function MemberCard({ member: m }: { member: RegisterMember }) {
         </div>
       </div>
     </li>
+  );
+}
+
+// Shown before anyone searches, in place of a list of members.
+function BeforeYouSearch() {
+  const steps = [
+    { title: "Ask who they are", text: "Ask the shopper or runner for their full name or their PSSA certificate number (it looks like PSSA-2026-000123)." },
+    { title: "Search for them here", text: "Type the name or number in the search box above. Only the people you search for are shown." },
+    { title: "Look for the green badge", text: "Only pay if their status says Active member. If they don't show up, they are not a PSSA member." },
+  ];
+  return (
+    <div className="rounded-3xl border border-line bg-white p-6 sm:p-10">
+      <h2 className="text-center font-display text-3xl font-semibold text-navy">Check before you pay, in three steps</h2>
+      <ol className="mt-8 grid gap-6 sm:grid-cols-3">
+        {steps.map((s, i) => (
+          <li key={s.title} className="text-center">
+            <div className="relative">
+              <StepArt index={i} />
+              <span className="absolute left-2 top-2 flex size-7 items-center justify-center rounded-full bg-navy text-sm font-bold text-green">{i + 1}</span>
+            </div>
+            <h3 className="mt-4 font-display text-xl font-semibold text-navy">{s.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink/70">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 

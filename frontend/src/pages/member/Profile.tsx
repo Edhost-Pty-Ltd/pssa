@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { getProfile, updateProfile, type Channel, type IdentityType, type MemberProfile, type ProfileChanges } from "../../api/member";
+import { ProfilePhoto } from "../../components/member/ProfilePhoto";
 import { Button, ButtonLink, ErrorState, LoadingState, Notice, Panel, SelectField, StatusBadge, TextArea, TextField } from "../../components/ui";
 import { useAuth } from "../../context/auth-context";
 import { ApiError, errorMessage } from "../../lib/api";
@@ -89,7 +90,7 @@ function toValues(profile: MemberProfile): Values {
 const REQUIRED: Partial<Record<keyof Values, string>> = {
   firstName: "Enter your first name.",
   lastName: "Enter your last name.",
-  phone: "Enter a phone number customers and PSASA can reach you on.",
+  phone: "Enter a phone number customers and PSSA can reach you on.",
   scope: "Tell us what you source.",
   physicalAddress: "Enter your address.",
   city: "Enter your city or town.",
@@ -283,6 +284,14 @@ export default function Profile() {
         </div>
       </div>
 
+      <div style={{ maxWidth: 820, marginBottom: 18 }}>
+        <ProfilePhoto
+          photoUrl={p.photoUrl}
+          initials={`${p.firstName?.[0] ?? ""}${p.lastName?.[0] ?? ""}`.toUpperCase() || "?"}
+          onChange={(photoUrl) => setProfile({ ...profile, memberProfile: { ...p, photoUrl } })}
+        />
+      </div>
+
       <form onSubmit={onSubmit} noValidate style={{ display: "grid", gap: 18, maxWidth: 820 }}>
         {saved && <Notice tone="green" title="Your profile is saved." />}
         {saveError && <Notice tone="red" title="We couldn't save your profile">{saveError}</Notice>}
@@ -328,7 +337,7 @@ export default function Profile() {
           />
         </Panel>
 
-        <Panel icon="lock" title="Identity and address" subtitle="Private: only you and PSASA reviewers can see these">
+        <Panel icon="lock" title="Identity and address" subtitle="Private: only you and PSSA reviewers can see these">
           <SelectField
             label="Identity document"
             placeholder="Choose one"

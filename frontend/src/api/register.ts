@@ -14,6 +14,8 @@ export interface RegisterMember {
   status: PublicMemberStatus;
   validUntil: string | null;
   number: string | null;
+  /** Public photo URL (active members only), or null */
+  photoUrl?: string | null;
   channels: RegisterChannel[];
 }
 
@@ -39,7 +41,7 @@ interface RawMember {
 }
 
 function toMember(raw: RawMember): RegisterMember {
-  const name = raw.name?.trim() || [raw.firstName, raw.lastName].filter(Boolean).join(" ") || raw.tradingName || "PSASA member";
+  const name = raw.name?.trim() || [raw.firstName, raw.lastName].filter(Boolean).join(" ") || raw.tradingName || "PSSA member";
   return {
     id: raw.id,
     name,

@@ -19,6 +19,7 @@ import {
   reapplyApplication,
   submitApplication,
   updateProfile,
+  uploadProfilePhoto,
   type ApplicationOverview,
   type Channel,
   type MemberProfile,
@@ -28,38 +29,45 @@ import { Icon, type IconName } from "../../components/Icon";
 import { EntranceAutomatedTest } from "./Assessment";
 import { useAuth } from "../../context/auth-context";
 import { api, errorMessage } from "../../lib/api";
+import PdfFrame from "../../components/member/PdfFrame";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const STEP_META: Record<StepKey, { icon: IconName; cover: string; subtitle: string }> = {
+const STEP_META: Record<StepKey, { icon: IconName; cover: string; focus: string; subtitle: string }> = {
   profile: {
     icon: "user",
-    cover: "/images/landing/shopper-editorial.jpg",
+    cover: "/images/landing/shopper-boutique.webp",
+    focus: "center 25%",
     subtitle: "Your name, trading identity, shopping scope, and city on the public register.",
   },
   documents: {
     icon: "shield",
     cover: "/images/landing/verification-officer.jpg",
+    focus: "center 32%",
     subtitle: "Confirm your trading channels and upload private verification documents.",
   },
   tutorials: {
     icon: "play",
     cover: "/images/landing/sourcing-market.jpg",
+    focus: "center 25%",
     subtitle: "Watch the 1-minute practical assessment tutorial before starting your assignment.",
   },
   assessment: {
     icon: "book",
     cover: "/images/landing/customer-phone.jpg",
+    focus: "center 45%",
     subtitle: "Complete one fictional shopping simulation track matching your service category.",
   },
   review: {
     icon: "eye",
     cover: "/images/landing/verification-officer.jpg",
-    subtitle: "Accept the membership agreement and submit your file for PSASA officer review.",
+    focus: "center 32%",
+    subtitle: "Accept the membership agreement and submit your file for PSSA officer review.",
   },
   certified: {
     icon: "badge",
     cover: "/images/landing/delivery-handover.jpg",
+    focus: "center 25%",
     subtitle: "Your live certificate, QR verification link, and annual renewal status.",
   },
 };
@@ -106,7 +114,7 @@ export default function Dashboard() {
     return (
       <div className="mx-auto max-w-4xl rounded-[32px] border border-white/15 bg-white/[0.06] p-10 text-center backdrop-blur-2xl">
         <div className="mx-auto size-10 animate-spin rounded-full border-2 border-white/20 border-t-green" />
-        <p className="mt-4 text-sm text-white/75">Preparing your PSASA application album…</p>
+        <p className="mt-4 text-sm text-white/75">Preparing your PSSA application album…</p>
       </div>
     );
   }
@@ -346,10 +354,10 @@ function AlbumApplication({
 
           <p className="relative z-10 mt-3 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
             {isRejected
-              ? "Your application was reviewed by a PSASA officer and was not approved at this time. Review the feedback below and apply again whenever you're ready."
+              ? "Your application was reviewed by a PSSA officer and was not approved at this time. Review the feedback below and apply again whenever you're ready."
               : justSubmitted
-                ? "Your entire application, verification documents, and practical assessment have been submitted for review. You can now wait for your PSASA certificate — we will update your account as soon as an officer completes your review."
-                : "Your application, verification documents, and practical assessment are currently being reviewed by a PSASA verification officer. Your certificate will unlock here automatically once approved."}
+                ? "Your entire application, verification documents, and practical assessment have been submitted for review. You can now wait for your PSSA certificate — we will update your account as soon as an officer completes your review."
+                : "Your application, verification documents, and practical assessment are currently being reviewed by a PSSA verification officer. Your certificate will unlock here automatically once approved."}
           </p>
 
           {/* 3-State Review Outcome Bar */}
@@ -418,7 +426,7 @@ function AlbumApplication({
                 {isRejected ? "Outcome" : "Next milestone"}
               </p>
               <p className={`mt-1 text-sm font-semibold ${isRejected ? "text-red-300" : "text-green"}`}>
-                {isRejected ? "Action available" : "PSASA Certificate"}
+                {isRejected ? "Action available" : "PSSA Certificate"}
               </p>
             </div>
           </div>
@@ -481,7 +489,7 @@ function AlbumApplication({
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-2.5 backdrop-blur-xl">
           <span className="text-xs font-medium text-white/80">
             {isApproved
-              ? "Your PSASA Personal Shopper Account is active."
+              ? "Your PSSA Personal Shopper Account is active."
               : isRejected
                 ? "Application not approved — review feedback or apply again."
                 : "Your application review is in progress."}
@@ -498,7 +506,7 @@ function AlbumApplication({
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.26em] text-green">
-            PSASA Shopper Application · {application.number}
+            PSSA Shopper Application · {application.number}
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold text-white sm:text-5xl">
             {firstName ? `${greeting()}, ${firstName}.` : "Become a Verified Shopper."}
@@ -605,11 +613,12 @@ function AlbumApplication({
               transition={{ duration: 0.38, ease: EASE }}
               className="overflow-hidden rounded-[32px] border border-white/20 bg-white/[0.08] shadow-[0_40px_100px_-28px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
             >
-              <div className="relative h-44 overflow-hidden sm:h-52">
+              <div className="relative h-60 overflow-hidden sm:h-80">
                 <img
                   src={STEP_META[currentStep.key].cover}
                   alt=""
-                  className="h-full w-full object-cover object-center opacity-75"
+                  style={{ objectPosition: STEP_META[currentStep.key].focus }}
+                  className="h-full w-full object-cover opacity-75"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/55 to-transparent" />
                 <div className="absolute inset-x-6 bottom-5 flex flex-wrap items-end justify-between gap-4 sm:inset-x-8">
@@ -701,6 +710,81 @@ function AlbumApplication({
 
 /* ---------------- Session 01: Profile ---------------- */
 
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_PHOTO_MB = 2;
+
+// Required profile photo. Customers see it on the public register once the member is approved.
+function SessionPhoto({ photoUrl, initials }: { photoUrl?: string | null; initials: string }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [preview, setPreview] = useState<string | null>(photoUrl ?? null);
+  const [broken, setBroken] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function onFile(file: File) {
+    if (!PHOTO_TYPES.includes(file.type)) return setError("Upload a JPG, PNG or WebP photo.");
+    if (file.size > MAX_PHOTO_MB * 1024 * 1024) return setError(`That photo is too large. The limit is ${MAX_PHOTO_MB} MB.`);
+    setError(null);
+    setBusy(true);
+    try {
+      const { photoUrl: url } = await uploadProfilePhoto(file);
+      // A timestamp makes the browser show the new photo instead of a cached old one
+      setPreview(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`);
+      setBroken(false);
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const hasPhoto = Boolean(preview) && !broken;
+
+  return (
+    <div className="flex flex-wrap items-center gap-5 rounded-2xl border border-white/15 bg-white/[0.05] p-4 sm:p-5">
+      <div
+        className={`flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full font-display text-2xl font-bold text-green ${
+          hasPhoto ? "" : "border-2 border-dashed border-white/30 bg-navy/60"
+        }`}
+      >
+        {hasPhoto ? (
+          <img src={preview!} alt="Your profile photo" onError={() => setBroken(true)} className="h-full w-full object-cover" />
+        ) : (
+          initials
+        )}
+      </div>
+      <div className="min-w-0 flex-1 space-y-2">
+        <p className="text-sm font-semibold text-white">
+          Profile photo * <span className="font-normal text-white/60">(required)</span>
+        </p>
+        <p className="text-xs text-white/60">
+          A clear, recent photo of your face. Customers see it on the public register once you're approved. JPG, PNG or WebP, up to {MAX_PHOTO_MB} MB.
+        </p>
+        {error && <p className="text-xs font-semibold text-red-300">{error}</p>}
+      </div>
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => input.current?.click()}
+        className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20 disabled:opacity-60"
+      >
+        <Icon name="upload" size={15} /> {busy ? "Uploading…" : hasPhoto ? "Change photo" : "Upload photo"}
+      </button>
+      <input
+        ref={input}
+        type="file"
+        accept={PHOTO_TYPES.join(",")}
+        hidden
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (file) void onFile(file);
+        }}
+      />
+    </div>
+  );
+}
+
 function SessionProfile({ profile, onSaved }: { profile: MemberProfile | null; onSaved: () => void }) {
   const mp = profile?.memberProfile;
   const [firstName, setFirstName] = useState(mp?.firstName ?? "");
@@ -741,10 +825,11 @@ function SessionProfile({ profile, onSaved }: { profile: MemberProfile | null; o
   return (
     <form onSubmit={submit} className="space-y-5">
       {error && <div className="rounded-2xl border border-red-400/40 bg-red-950/50 p-4 text-sm text-red-100">{error}</div>}
+      <SessionPhoto photoUrl={mp?.photoUrl} initials={`${firstName[0] ?? ""}${lastName[0] ?? ""}`.toUpperCase() || "?"} />
       <div className="grid gap-4 sm:grid-cols-2">
         <GlassInput label="First name *" required value={firstName} onChange={setFirstName} />
         <GlassInput label="Last name *" required value={lastName} onChange={setLastName} />
-        <GlassInput label="Trading / business name *" required value={tradingName} onChange={setTradingName} placeholder="e.g. Curated by Lerato" />
+        <GlassInput label="Trading / business name (optional)" value={tradingName} onChange={setTradingName} placeholder="e.g. Curated by Lerato" />
         <GlassInput label="Shopping scope *" required value={scope} onChange={setScope} placeholder="e.g. Luxury fashion & footwear" />
         <GlassInput label="City *" required value={city} onChange={setCity} placeholder="e.g. Johannesburg" />
         <GlassInput label="Phone number *" required value={phone} onChange={setPhone} placeholder="+27 82 000 0000" />
@@ -1162,7 +1247,7 @@ function SessionAssessment({
               </Link>
             </div>
           </div>
-          <iframe
+          <PdfFrame
             title="PSSA Practical Assignment Brief"
             src={state.assignment.inlineUrl}
             className="h-72 w-full rounded-xl border border-white/10 bg-white"
@@ -1247,7 +1332,7 @@ function SessionAgreementSubmit({ app, onSubmitted }: { app: ApplicationOverview
           className="mt-1 size-4 accent-green"
         />
         <span className="text-sm leading-relaxed text-white/85">
-          I agree to the PSASA Code of Conduct, Verification Standard, and Complaints &amp; Appeals rules.
+          I agree to the PSSA Code of Conduct, Verification Standard, and Complaints &amp; Appeals rules.
         </span>
       </label>
 
@@ -1285,10 +1370,10 @@ function SessionCertified({ app, profile }: { app: ApplicationOverview; profile:
     <div className="space-y-5">
       <div className="rounded-2xl border border-green/40 bg-green/15 p-6">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-green">
-          {approved ? "Active PSASA Verification" : "Pending Final Officer Activation"}
+          {approved ? "Active PSSA Verification" : "Pending Final Officer Activation"}
         </p>
         <h3 className="mt-2 font-display text-2xl font-semibold text-white">
-          {[mp?.firstName, mp?.lastName].filter(Boolean).join(" ") || "PSASA Member"}
+          {[mp?.firstName, mp?.lastName].filter(Boolean).join(" ") || "PSSA Member"}
         </h3>
         <p className="mt-1 text-sm text-white/75">{mp?.tradingName || "Verified Personal Shopper"}</p>
       </div>

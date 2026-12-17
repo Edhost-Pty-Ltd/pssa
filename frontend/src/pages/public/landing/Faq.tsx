@@ -2,25 +2,24 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { FAQS } from "./content";
 import { EASE } from "./motion";
-import { Eyebrow, SplitWords } from "./ui";
+import { SplitWords } from "./ui";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-gradient-to-b from-white via-soft/50 to-white py-24 sm:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow tone="navy">Questions, answered</Eyebrow>
-          <h2 className="mt-6 font-display text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-[1] text-navy">
+    <section id="faq" className="bg-gradient-to-b from-white via-soft/50 to-white py-16 sm:py-20">
+      <div className="mx-auto max-w-4xl px-6">
+        <div className="text-center">
+          <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1] text-navy">
             <SplitWords text="Good questions" /> <span className="italic text-green-dark"><SplitWords text="deserve straight answers." delay={0.15} /></span>
           </h2>
-          <p className="mt-6 max-w-sm text-lg leading-relaxed text-ink/70">
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">
             Everything customers and shoppers ask us most, in plain language.
           </p>
         </div>
 
-        <ul className="divide-y divide-sand-dark/60 border-y border-sand-dark/60">
+        <ul className="mt-14 divide-y divide-sand-dark/60 border-y border-sand-dark/60">
           {FAQS.map((f, i) => {
             const on = open === i;
             const id = `faq-${i}`;

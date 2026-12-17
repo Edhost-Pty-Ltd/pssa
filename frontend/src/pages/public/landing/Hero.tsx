@@ -105,8 +105,8 @@ export function Hero() {
             transition={{ delay: 1.05, duration: 0.8, ease: EASE }}
             className="mt-5 text-[15px] leading-relaxed text-white/70"
           >
-            Personal shoppers and sourcing traders make life easier, but you often pay a stranger before you see the goods.
-            PSASA verifies who they are, the account you pay into and the channels they trade on, then shows their live
+            Personal shoppers and runners make life easier, and when you pay before you see the goods, you need to know who you're paying.
+            PSSA verifies who they are, the account you pay into and the channels they trade on, then shows their live
             status for anyone to check.
           </motion.p>
           <motion.div
