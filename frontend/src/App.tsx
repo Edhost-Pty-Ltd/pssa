@@ -58,7 +58,7 @@ export default function App() {
             </Route>
           </Route>
 
-          <Route path="/design/*" element={<ScreensReference />} />
+          {import.meta.env.DEV && <Route path="/design/*" element={<ScreensReference />} />}
           {import.meta.env.DEV && <Route path="/dev/components" element={<ComponentsPreview />} />}
           <Route path="*" element={<ComingSoon />} />
         </Routes>
