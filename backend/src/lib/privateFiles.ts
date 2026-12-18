@@ -9,6 +9,18 @@ import { prisma } from "./prisma.js";
  * - Responses are non-cacheable
  */
 
+/** ASCII fallback + RFC 5987 filename* so non-ASCII names (—, é, emoji) do not 500. */
+function contentDispositionHeader(disposition: "inline" | "attachment", filename: string) {
+  const cleaned = filename.replace(/["\r\n]/g, "").replace(/[/\\]/g, "_");
+  const ascii =
+    cleaned
+      .replace(/[^\x20-\x7E]/g, "_")
+      .replace(/_+/g, "_")
+      .replace(/^_+|_+$/g, "") || "download";
+  const encoded = encodeURIComponent(cleaned).replace(/['()]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`);
+  return `${disposition}; filename="${ascii}"; filename*=UTF-8''${encoded}`;
+}
+
 export function applyPrivateFileHeaders(
   res: Response,
   input: { contentType?: string; filename?: string; disposition?: "inline" | "attachment" },
@@ -18,9 +30,8 @@ export function applyPrivateFileHeaders(
   res.setHeader("X-Content-Type-Options", "nosniff");
   if (input.contentType) res.setHeader("Content-Type", input.contentType);
   if (input.filename) {
-    const safe = input.filename.replace(/["\r\n]/g, "");
     const disposition = input.disposition ?? "inline";
-    res.setHeader("Content-Disposition", `${disposition}; filename="${safe}"`);
+    res.setHeader("Content-Disposition", contentDispositionHeader(disposition, input.filename));
   }
 }
 
